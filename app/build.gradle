@@ -18,13 +18,13 @@ android {
             keyPassword 'careops'
         }
     }
-    compileSdk = 35
+    compileSdk = 36
 //    buildToolsVersion "33.0.1"
 
     defaultConfig {
         applicationId "com.hkapps.hygienekleen"
         minSdkVersion 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode 20
         versionName "1.2.7"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
