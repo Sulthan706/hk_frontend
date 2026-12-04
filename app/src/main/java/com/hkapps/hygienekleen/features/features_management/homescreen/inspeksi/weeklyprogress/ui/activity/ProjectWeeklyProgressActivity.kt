@@ -67,12 +67,8 @@ class ProjectWeeklyProgressActivity : AppCompatActivity(), ProjectsInspeksiAdapt
         binding.shimmerProjectsRoutine.visibility = View.VISIBLE
         binding.rvProjectsRoutine.visibility = View.GONE
 
-        if(cabangId == 1){
-            binding.fabAdd.setOnClickListener {
-                startActivity(Intent(this, FormWeeklyProgressActivity::class.java))
-            }
-        }else{
-            binding.fabAdd.isEnabled = false
+        binding.fabAdd.setOnClickListener {
+            startActivity(Intent(this, FormWeeklyProgressActivity::class.java))
         }
 
         // set recyclerview layout

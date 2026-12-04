@@ -341,11 +341,7 @@
         app:layout_constraintTop_toBottomOf="@id/tvOverviewVisitReportManagement"
         app:layout_constraintBottom_toTopOf="@id/btnDailyVisitReportManagement">
         
-        <pl.droidsonroids.gif.GifImageView
-            android:id="@+id/ivEmptyVisitReportManagement"
-            android:layout_width="@dimen/_100sdp"
-            android:layout_height="@dimen/_100sdp"
-            android:src="@drawable/empty_data"/>
+
         
         <TextView
             android:layout_width="match_parent"

@@ -381,7 +381,7 @@ class AttendanceMidGeoLocationOSMNew : AppCompatActivity(), GoogleApiClient.Conn
                                             showDialognoLoad(it1)
                                         }
                                     }
-                                    "Sorry your schedule over 60 minutes" -> {
+                                    "Sorry your schedule over 30 minutes" -> {
                                         this.getString(R.string.waktunya_lewat).let { it1 ->
                                             showDialognoLoad(it1)
                                         }
@@ -569,7 +569,7 @@ class AttendanceMidGeoLocationOSMNew : AppCompatActivity(), GoogleApiClient.Conn
                                             showDialog(it1)
                                         }
                                     }
-                                    "Sorry your schedule over 60 minutes" -> {
+                                    "Sorry your schedule over 30 minutes" -> {
                                         this.getString(R.string.waktunya_lewat).let { it1 ->
                                             showDialog(it1)
                                         }
@@ -822,7 +822,7 @@ class AttendanceMidGeoLocationOSMNew : AppCompatActivity(), GoogleApiClient.Conn
                                                 showDialog(it1)
                                             }
                                         }
-                                        "Sorry your schedule over 60 minutes" -> {
+                                        "Sorry your schedule over 30 minutes" -> {
                                             this.getString(R.string.waktunya_lewat).let { it1 ->
                                                 showDialog(it1)
                                             }
@@ -1079,7 +1079,7 @@ class AttendanceMidGeoLocationOSMNew : AppCompatActivity(), GoogleApiClient.Conn
                                                 showDialog(it1)
                                             }
                                         }
-                                        "Sorry your schedule over 60 minutes" -> {
+                                        "Sorry your schedule over 30 minutes" -> {
                                             this.getString(R.string.waktunya_lewat).let { it1 ->
                                                 showDialog(it1)
                                             }

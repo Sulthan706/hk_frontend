@@ -137,6 +137,7 @@ class DetailWeeklyProgressActivity : AppCompatActivity() {
             onBackPressedDispatcher.addCallback(onBackPressedCallback)
 
             idWeekly = intent.getIntExtra("id_weekly",0)
+            val isViewOnly = intent.getBooleanExtra("is_view_only", false)
             shimmerDetail.startShimmerAnimation()
             tvWidthAreaCleaner.text = Html.fromHtml("m<sup><small>2</small></sup>")
             if (idWeekly != 0) {
@@ -174,7 +175,37 @@ class DetailWeeklyProgressActivity : AppCompatActivity() {
             doSaveWork()
             doSaveEdit()
             observerUpdateData()
+            if (isViewOnly) {
+                setViewOnlyMode()
+            }
 
+        }
+    }
+
+    private fun setViewOnlyMode() {
+        binding.apply {
+            // Hide tombol save utama
+            btnSaveWork.visibility = View.GONE
+            btnSaveWorkDisabled.visibility = View.GONE
+            btnEditPhotoBefore.visibility = View.GONE
+
+            // Disable semua input
+            etLocation.isEnabled = false
+            etMaterial.isEnabled = false
+            etChemical.isEnabled = false
+            etVolumeChemical.isEnabled = false
+            etFrequency.isEnabled = false
+            etCleanerMethod.isEnabled = false
+            etWidthAreaCleaner.isEnabled = false
+            etPicCount.isEnabled = false
+
+            // Hide linear button containers
+            linearNotApprove.visibility = View.GONE
+            linearFinish.visibility = View.VISIBLE
+
+            // Foto after: biarkan bisa upload jika kosong
+            // Jika sudah ada foto after, baru disable
+            // (pengecekan dilakukan setelah observe detail selesai)
         }
     }
 
@@ -484,6 +515,23 @@ class DetailWeeklyProgressActivity : AppCompatActivity() {
                 }
             }else{
                 Toast.makeText(this, "Gagal mengambil detail data", Toast.LENGTH_SHORT).show()
+            }
+
+            // Tambahkan di akhir block `if(it != null && it.code == 200)`, setelah semua set data
+            val isViewOnly = intent.getBooleanExtra("is_view_only", false)
+            if (isViewOnly) {
+                if (it.data.afterImage != null && it.data.afterImage.isNotEmpty()) {
+                    // Foto after sudah ada → disable upload
+                    binding.btnEditPhotoAfter.visibility = View.GONE
+                    binding.relativeImageWorkAfter.isClickable = false
+                } else {
+                    // Foto after kosong → pengawas boleh upload
+                    binding.btnEditPhotoAfter.visibility = View.VISIBLE
+                    binding.relativeImageWorkAfter.isClickable = true
+                    binding.btnSaveEdit.visibility = View.VISIBLE
+                    binding.linearNotApprove.visibility = View.VISIBLE
+                    binding.linearFinish.visibility = View.GONE
+                }
             }
         }
     }

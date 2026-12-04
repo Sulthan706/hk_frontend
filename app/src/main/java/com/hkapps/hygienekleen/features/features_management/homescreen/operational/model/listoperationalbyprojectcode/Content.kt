@@ -15,5 +15,11 @@ data class Content(
     val jobName: String,
     val projectCode: String,
     val projectName: String,
-    val updatedAt: String
+    val updatedAt: String,
+    val listDailyAttendance : List<DailyAttendance>
+)
+
+data class DailyAttendance(
+    val date : String,
+    val statusAttendance : String
 )

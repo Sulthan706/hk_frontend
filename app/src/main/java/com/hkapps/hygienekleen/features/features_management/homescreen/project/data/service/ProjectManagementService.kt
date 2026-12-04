@@ -1,5 +1,7 @@
 package com.hkapps.hygienekleen.features.features_management.project.data.service
 
+import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.beritaacara.ApproveBaResponse
+import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.beritaacara.BeritaAcaraResponse
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.listClient.ListClientProjectMgmntResponse
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.listbranch.ListAllBranchResponseModel
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.listproject.ListProjectResponseModel
@@ -9,6 +11,7 @@ import com.hkapps.hygienekleen.features.features_management.homescreen.project.m
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.profileProject.detailProject.DetailProjectManagementResponse
 import io.reactivex.Single
 import retrofit2.http.GET
+import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -60,5 +63,18 @@ interface ProjectManagementService {
     fun getListClientProject(
         @Path("projectCode") projectCode: String
     ): Single<ListClientProjectMgmntResponse>
+
+    @GET("api/v1/project/beritaacara/{projectCode}")
+    fun getBA(
+        @Path("projectCode") projectCode: String
+    ): Single<BeritaAcaraResponse>
+
+    @POST("api/v1/project/approve-beritaacara")
+    fun approveBA(
+        @Query("employeeId") employeeId : Int,
+        @Query("idEmployeeDetailProject") idEmployeeDetailProject : Int,
+    ): Single<ApproveBaResponse>
+
+
 
 }

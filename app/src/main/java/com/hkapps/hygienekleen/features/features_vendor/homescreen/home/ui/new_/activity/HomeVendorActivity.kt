@@ -54,6 +54,7 @@ import com.google.android.gms.common.api.ResolvableApiException
 import com.google.android.gms.location.*
 import com.google.android.material.button.MaterialButton
 import com.google.firebase.messaging.FirebaseMessaging
+import com.hkapps.hygienekleen.BuildConfig
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -112,6 +113,7 @@ class HomeVendorActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeVendorBinding.inflate(layoutInflater)
         setContentView(binding.root)
+//        if (handleUpdateLogout()) return
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { view, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             view.setPadding(0, systemBars.top, 0, 0)
@@ -174,7 +176,7 @@ class HomeVendorActivity : AppCompatActivity() {
                     if (it.data.isActive == "N") {
                         Toast.makeText(
                             this,
-                            "Maaf, Anda sudah tidak terdaftar sebagai karyawan Carefast",
+                            "Maaf, Anda sudah tidak terdaftar sebagai karyawan Hygiene Kleen",
                             Toast.LENGTH_SHORT
                         ).show()
                         CarefastOperationPref.logout()
@@ -371,6 +373,20 @@ class HomeVendorActivity : AppCompatActivity() {
 //        timerFifteen()
         viewModel.getCheckProfile(userId)
 
+    }
+
+    private fun handleUpdateLogout(): Boolean {
+        val current = BuildConfig.VERSION_CODE
+        val saved = CarefastOperationPref.loadInt(CarefastOperationPrefConst.APP_VERSION_CODE, -1)
+
+        if (saved != current) {
+            CarefastOperationPref.logout()
+            CarefastOperationPref.saveInt(CarefastOperationPrefConst.APP_VERSION_CODE, current) // WAJIB setelah logout()
+            startActivity(Intent(this, SplashActivity::class.java))
+            finish()
+            return true
+        }
+        return false
     }
 
 

@@ -24,9 +24,12 @@ import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProviders
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
@@ -83,6 +86,24 @@ class EditProfileManagementActivity : AppCompatActivity() {
 
     private val homeManagementViewModel: HomeManagementViewModel by lazy {
         ViewModelProviders.of(this).get(HomeManagementViewModel::class.java)
+    }
+
+    private val pickMedia = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            loadProfile(uri.toString())
+            binding.ivUploadPhoto.visibility = View.VISIBLE
+        }
+    }
+
+    // Camera permission launcher
+    private val cameraPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            launchCameraIntent()
+        } else {
+            Toast.makeText(this, "Camera permission is required", Toast.LENGTH_SHORT).show()
+        }
     }
 
     @SuppressLint("SetTextI18n")
@@ -479,54 +500,14 @@ class EditProfileManagementActivity : AppCompatActivity() {
     }
 
     private fun onProfileImageClick() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            Dexter.withActivity(this)
-                .withPermissions(Manifest.permission.CAMERA, Manifest.permission.READ_MEDIA_IMAGES)
-                .withListener(object : MultiplePermissionsListener {
-                    override fun onPermissionsChecked(report: MultiplePermissionsReport) {
-                        if (report.areAllPermissionsGranted()) {
-                            showImagePickerOptions()
-                        }
-                        if (report.isAnyPermissionPermanentlyDenied) {
-                            showSettingsDialog()
-                        }
-                    }
-
-                    override fun onPermissionRationaleShouldBeShown(
-                        permissions: List<PermissionRequest>,
-                        token: PermissionToken
-                    ) {
-                        token.continuePermissionRequest()
-                    }
-                }).check()
-        } else {
-            Dexter.withActivity(this)
-                .withPermissions(Manifest.permission.CAMERA, Manifest.permission.READ_EXTERNAL_STORAGE)
-                .withListener(object : MultiplePermissionsListener {
-                    override fun onPermissionsChecked(report: MultiplePermissionsReport) {
-                        if (report.areAllPermissionsGranted()) {
-                            showImagePickerOptions()
-                        }
-                        if (report.isAnyPermissionPermanentlyDenied) {
-                            showSettingsDialog()
-                        }
-                    }
-
-                    override fun onPermissionRationaleShouldBeShown(
-                        permissions: List<PermissionRequest>,
-                        token: PermissionToken
-                    ) {
-                        token.continuePermissionRequest()
-                    }
-                }).check()
-        }
+        showImagePickerOptions()
     }
 
     private fun showImagePickerOptions() {
         ImagePickerActivity.showImagePickerOptions(this, object :
             ImagePickerActivity.PickerOptionListener {
             override fun onTakeCameraSelected() {
-                launchCameraIntent()
+                checkCameraPermission()
             }
 
             override fun onChooseGallerySelected() {
@@ -535,25 +516,23 @@ class EditProfileManagementActivity : AppCompatActivity() {
         })
     }
 
+    private fun checkCameraPermission() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+            == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            launchCameraIntent()
+        } else {
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+    }
+
     private fun launchCameraIntent() {
-//        val intent = Intent(this@EditProfileManagementActivity, ImagePickerActivity::class.java)
-//        intent.putExtra(
-//            ImagePickerActivity.INTENT_IMAGE_PICKER_OPTION,
-//            ImagePickerActivity.REQUEST_IMAGE_CAPTURE
-//        )
-//
-//        // setting aspect ratio
-//        intent.putExtra(ImagePickerActivity.INTENT_LOCK_ASPECT_RATIO, true)
-//        intent.putExtra(ImagePickerActivity.INTENT_ASPECT_RATIO_X, 1) // 16x9, 1x1, 3:4, 3:2
-//        intent.putExtra(ImagePickerActivity.INTENT_ASPECT_RATIO_Y, 1)
-//
-//        // setting maximum bitmap width and height
-//        intent.putExtra(ImagePickerActivity.INTENT_SET_BITMAP_MAX_WIDTH_HEIGHT, true)
-//        intent.putExtra(ImagePickerActivity.INTENT_BITMAP_MAX_WIDTH, 1000)
-//        intent.putExtra(ImagePickerActivity.INTENT_BITMAP_MAX_HEIGHT, 1000)
-//        startActivityForResult(intent, EditProfileActivity.REQUEST_IMAGE)
         val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
         startActivityForResult(intent, requestCameraCode)
+    }
+
+    private fun launchGalleryIntent() {
+        // Gunakan Photo Picker - TIDAK PERLU PERMISSION!
+        pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
 
     private fun saveBitmapToFile(context: Context, bitmap: Bitmap): Uri? {
@@ -571,34 +550,11 @@ class EditProfileManagementActivity : AppCompatActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-//        if (requestCode == EditProfileActivity.REQUEST_IMAGE) {
-//            if (resultCode == RESULT_OK) {
-//                val uri = data!!.getParcelableExtra<Uri>("path")
-//                try {
-//                    // You can update this bitmap to your server
-//                    val bitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, uri)
-//                    Log.d("bitmaptes", "onActivityResult: $bitmap")
-//                    // loading profile image from local cache
-//                    loadProfile(uri.toString())
-//                    binding.ivUploadPhoto.visibility = View.VISIBLE
-//
-//                } catch (e: IOException) {
-//                    e.printStackTrace()
-//                }
-//            }
-//        }
         if (requestCode == requestCameraCode && resultCode == RESULT_OK) {
             val capturedImage = data?.extras?.get("data") as? Bitmap
             if (capturedImage != null) {
                 val imageUri = saveBitmapToFile(this, capturedImage)
                 loadProfile(imageUri.toString())
-                binding.ivUploadPhoto.visibility = View.VISIBLE
-            }
-        }
-        if (requestCode == requestImageCode && resultCode == RESULT_OK) {
-            val selectedImageUri: Uri? = data?.data
-            if (selectedImageUri != null) {
-                loadProfile(selectedImageUri.toString())
                 binding.ivUploadPhoto.visibility = View.VISIBLE
             }
         }
@@ -625,22 +581,6 @@ class EditProfileManagementActivity : AppCompatActivity() {
             e.printStackTrace()
         }
         return file
-    }
-
-    private fun launchGalleryIntent() {
-//        val intent = Intent(this@EditProfileManagementActivity, ImagePickerActivity::class.java)
-//        intent.putExtra(
-//            ImagePickerActivity.INTENT_IMAGE_PICKER_OPTION,
-//            ImagePickerActivity.REQUEST_GALLERY_IMAGE
-//        )
-//
-//        // setting aspect ratio
-//        intent.putExtra(ImagePickerActivity.INTENT_LOCK_ASPECT_RATIO, true)
-//        intent.putExtra(ImagePickerActivity.INTENT_ASPECT_RATIO_X, 1) // 16x9, 1x1, 3:4, 3:2
-//        intent.putExtra(ImagePickerActivity.INTENT_ASPECT_RATIO_Y, 1)
-//        startActivityForResult(intent, EditProfileActivity.REQUEST_IMAGE)
-        val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        startActivityForResult(intent, requestImageCode)
     }
 
     private fun showSettingsDialog() {

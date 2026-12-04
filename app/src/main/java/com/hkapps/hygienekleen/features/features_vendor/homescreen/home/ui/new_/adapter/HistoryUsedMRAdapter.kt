@@ -36,6 +36,7 @@ class HistoryUsedMRAdapter(
                 setHeaderBg(tvNameItem)
                 setHeaderBg(tvCount)
                 setHeaderBg(tvUnit)
+                setHeaderBg(tvLocation)
                 setHeaderBg(tvUsed)
 
                 rowNumber.text = "No"
@@ -43,6 +44,7 @@ class HistoryUsedMRAdapter(
                 tvNameItem.text = "Nama Pengguna"
                 tvCount.text = "Quantity Item"
                 tvUnit.text = "Satuan"
+                tvLocation.text = "Lokasi"
                 tvUsed.text = "Tanggal Digunakan"
                 tvReminder.visibility = View.GONE
                 oaContainer.visibility = View.GONE
@@ -58,6 +60,7 @@ class HistoryUsedMRAdapter(
                 setContentBg(tvNameItem)
                 setContentBg(tvCount)
                 setContentBg(tvUnit)
+                setContentBg(tvLocation)
                 setContentBg(tvUsed)
 
                 // isi data
@@ -69,6 +72,7 @@ class HistoryUsedMRAdapter(
 
                 tvCount.text = item.quantityItem.toString()
                 tvUnit.text = item.namaSatuan
+                tvLocation.text = item.namaLokasi
                 tvNameItem.text = item.namaPengguna
                 tvUsed.text = item.tanggalDigunakan
 

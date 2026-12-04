@@ -8,62 +8,85 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.hkapps.hygienekleen.databinding.ActivityChooseMractivityBinding
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ItemMRData
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ItemPengawasData
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.MaterialRequestSend
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.SatuanData
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.adapter.ChooseMRAdapter
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.viewmodel.HomeViewModel
 import com.hkapps.hygienekleen.utils.setupEdgeToEdge
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.Job
 
 class ChooseMRActivity : AppCompatActivity() {
 
-    private lateinit var binding : ActivityChooseMractivityBinding
+    private lateinit var binding: ActivityChooseMractivityBinding
 
     private val homeViewModel by viewModels<HomeViewModel>()
     private lateinit var adapter: ChooseMRAdapter
 
     private val selectedMaterialRequests = mutableListOf<MaterialRequestSend>()
+    private val selectedMaterialShow = mutableListOf<ItemPengawasData>()
     private var itemList = mutableListOf<ItemMRData>()
     private var unitList = mutableListOf<SatuanData>()
 
     private var searchJob: Job? = null
 
-    private val currentSelectedItems = mutableListOf<MaterialRequestSend>()
+    // Data dari CreateMRActivity
+    private var typeRequest = ""
+    private var selectedDate = ""
+    private var monthSelected = 0
+    private var yearSelected = 0
+    private var projectId = ""
+    private var userId = 0
 
     private val onBackPressedCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
-            finish()
+            showExitConfirmationDialog()
         }
     }
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityChooseMractivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setupEdgeToEdge(binding.root, binding.statusBarBackground)
+
+        getIntentData()
         setupUI()
         getData()
         setObserver()
         binding.appBarCreateMP.tvAppbarTitle.text = "Choose Item"
     }
 
+    private fun getIntentData() {
+        typeRequest = intent.getStringExtra("TYPE_REQUEST") ?: ""
+        selectedDate = intent.getStringExtra("SELECTED_DATE") ?: ""
+        monthSelected = intent.getIntExtra("MONTH_SELECTED", 0)
+        yearSelected = intent.getIntExtra("YEAR_SELECTED", 0)
+        projectId = intent.getStringExtra("PROJECT_ID") ?: ""
+        userId = intent.getIntExtra("USER_ID", 0)
+    }
+
     private fun setupUI() {
         binding.apply {
-
-            intent.getParcelableArrayListExtra<MaterialRequestSend>("CURRENT_SELECTED_ITEMS")?.let {
-                currentSelectedItems.addAll(it)
-            }
-
+            // Langsung ke ApproveMRActivity untuk review sebelum create
             btnSubmitCreateScheduleManagement.setOnClickListener {
-                applySelection()
+                if (selectedMaterialRequests.isNotEmpty()) {
+                    goToApproveMR()
+                } else {
+                    Toast.makeText(
+                        this@ChooseMRActivity,
+                        "Please select at least one item",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
 
             appBarCreateMP.ivAppbarBack.setOnClickListener {
@@ -86,9 +109,7 @@ class ChooseMRActivity : AppCompatActivity() {
                 }
             })
 
-            // Setup RecyclerView
             rvRequestMp.layoutManager = LinearLayoutManager(this@ChooseMRActivity)
-
         }
     }
 
@@ -105,11 +126,7 @@ class ChooseMRActivity : AppCompatActivity() {
                 itemList.addAll(response.data.toMutableList())
                 setupAdapter()
             } else {
-                Toast.makeText(
-                    this,
-                    "Cannot get list items",
-                    Toast.LENGTH_SHORT
-                ).show()
+                Toast.makeText(this, "Cannot get list items", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -120,11 +137,7 @@ class ChooseMRActivity : AppCompatActivity() {
                 unitList.addAll(response.data.toMutableList())
                 setupAdapter()
             } else {
-                Toast.makeText(
-                    this,
-                    "Cannot get unit data",
-                    Toast.LENGTH_SHORT
-                ).show()
+                Toast.makeText(this, "Cannot get unit data", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -134,12 +147,16 @@ class ChooseMRActivity : AppCompatActivity() {
             adapter = ChooseMRAdapter(
                 data = itemList,
                 dataUnit = unitList,
-                existingSelections = currentSelectedItems,
+                existingSelections = mutableListOf(),
                 onDataChanged = { materialRequests ->
                     selectedMaterialRequests.clear()
                     selectedMaterialRequests.addAll(materialRequests)
                     updateApplyButton()
                     updateSelectedCount()
+                },
+                onDataShow = {
+                    selectedMaterialShow.clear()
+                    selectedMaterialShow.addAll(it)
                 }
             )
             binding.rvRequestMp.adapter = adapter
@@ -158,21 +175,37 @@ class ChooseMRActivity : AppCompatActivity() {
     }
 
     private fun updateSelectedCount() {
-        binding.tvTotalMp.text =   selectedMaterialRequests.sumOf { it.qtyRequest }.toString()
+        binding.tvTotalMp.text = selectedMaterialRequests.size.toString()
     }
 
-    private fun applySelection() {
-        if (selectedMaterialRequests.isNotEmpty()) {
-            val intent = Intent().apply {
-                putParcelableArrayListExtra(
-                    "SELECTED_MATERIAL_REQUEST",
-                    ArrayList(selectedMaterialRequests)
-                )
-            }
-            setResult(RESULT_OK, intent)
-            finish()
-        } else {
-            Toast.makeText(this, "Please select at least one item", Toast.LENGTH_SHORT).show()
+    private fun goToApproveMR() {
+        val intent = Intent(this, ApproveMRActivity::class.java).apply {
+            putExtra("TYPE_REQUEST", typeRequest)
+            putExtra("SELECTED_DATE", selectedDate)
+            putExtra("MONTH_SELECTED", monthSelected)
+            putExtra("YEAR_SELECTED", yearSelected)
+            putExtra("PROJECT_ID", projectId)
+            putExtra("USER_ID", userId)
+            putExtra("CREATED", true)
+            putParcelableArrayListExtra("SELECTED_ITEMS", ArrayList(selectedMaterialRequests))
+            putParcelableArrayListExtra("SELECTED_ITEMS_SHOW", ArrayList(selectedMaterialShow))
         }
+        startActivity(intent)
+        finish()
+    }
+
+    private fun showExitConfirmationDialog() {
+        val exitDialog = AlertDialog.Builder(this)
+            .setTitle("Discard Changes?")
+            .setMessage("You have unsaved changes. Are you sure you want to exit?")
+            .setPositiveButton("Discard") { _, _ ->
+                finish()
+            }
+            .setNegativeButton("Stay") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .create()
+
+        exitDialog.show()
     }
 }

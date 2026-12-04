@@ -33,6 +33,8 @@ import com.hkapps.hygienekleen.features.features_management.project.viewmodel.Pr
 import com.hkapps.hygienekleen.pref.CarefastOperationPref
 import com.hkapps.hygienekleen.pref.CarefastOperationPrefConst
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.listprojectmanagement.Content
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.DeliveryOrderActivity
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.UsedMRActivity
 import com.hkapps.hygienekleen.features.features_vendor.service.complaint.ui.new_.activity.DashboardComplaintVendorActivity
 import com.hkapps.hygienekleen.features.grafik.ui.GrafikActivity
 import com.hkapps.hygienekleen.features.grafik.ui.TurnOverActivity
@@ -329,7 +331,15 @@ ListProjectByBranchManagementAdapter.ListProjectByBranchCallBack{
                     "absen" -> startActivity(Intent(this, GrafikActivity::class.java).also {
                         it.putExtra("is_management",true)
                     })
-                    "mr" -> startActivity(Intent(this, MRManagementActivity::class.java))
+                    "mr-approve" -> startActivity(Intent(this, DeliveryOrderActivity::class.java).also{
+                        it.putExtra("management","approve")
+                    })
+                    "mr-used" -> startActivity(Intent(this, UsedMRActivity::class.java).also {
+                            it.putExtra("management","management")
+                        })
+                    "mr-do" -> startActivity(Intent(this, DeliveryOrderActivity::class.java).also{
+                        it.putExtra("management","do")
+                    })
                     "ctalk" -> startActivity(Intent(this, DashboardComplaintVendorActivity::class.java).also{
                         it.putExtra("is_management",true)
                     })

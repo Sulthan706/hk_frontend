@@ -1,6 +1,8 @@
 package com.hkapps.hygienekleen.features.features_management.homescreen.project.data.repository
 
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.data.remote.ProjectManagementDataSource
+import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.beritaacara.ApproveBaResponse
+import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.beritaacara.BeritaAcaraResponse
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.listClient.ListClientProjectMgmntResponse
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.listbranch.ListAllBranchResponseModel
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.listproject.ListProjectResponseModel
@@ -60,6 +62,17 @@ class ProjectManagementRepositoryImpl @Inject constructor(private val dataSource
 
     override fun getListClientProject(projectCode: String): Single<ListClientProjectMgmntResponse> {
         return dataSource.getListClientProject(projectCode)
+    }
+
+    override fun getBA(project: String): Single<BeritaAcaraResponse> {
+        return dataSource.getBA(project)
+    }
+
+    override fun approveBA(
+        employeeId: Int,
+        idEmployeeDetailProject: Int
+    ): Single<ApproveBaResponse> {
+        return dataSource.approveBA(employeeId, idEmployeeDetailProject)
     }
 
 }

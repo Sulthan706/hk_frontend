@@ -45,6 +45,7 @@ public class MyFirebaseService extends FirebaseMessagingService {
             String target = data.get("extra");
 
             showNotification(title, body);
+            Log.d("TESTED", "Notification received" + title);
         }
     }
 

@@ -200,13 +200,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <pl.droidsonroids.gif.GifImageView
-            android:id="@+id/gifEmptySubmitRating"
-            android:layout_width="@dimen/_100sdp"
-            android:layout_height="@dimen/_100sdp"
-            android:layout_marginTop="@dimen/_20sdp"
-            android:src="@drawable/empty_rating"
-            android:layout_gravity="center_horizontal"/>
 
         <TextView
             android:layout_width="match_parent"

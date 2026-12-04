@@ -40,7 +40,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@+id/clBottomCreateScheduleManagement"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar">
@@ -96,6 +96,42 @@
             android:hint="Choose type request"
             android:textColor="@color/black2"
             android:textSize="@dimen/_10ssp"/>
+
+        <LinearLayout
+            android:id="@+id/linear_regular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:fontFamily="@font/poppinsregular"
+                android:text="Request this month"
+                android:textColor="@color/black2"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/tv_regular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_10sdp"
+                android:layout_marginTop="5dp"
+                android:inputType="none"
+                android:background="@drawable/bg_field"
+                android:drawableTint="@color/black"
+                android:fontFamily="@font/poppinsregular"
+                android:gravity="center_vertical"
+                android:padding="@dimen/_8sdp"
+                android:hint="Show request"
+                android:textColor="@color/black2"
+                android:textSize="@dimen/_10ssp"/>
+
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/linear_date"
@@ -160,81 +196,11 @@
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_request_mp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+       <include
+           android:id="@+id/request_mp"
+           layout="@layout/list_item_form_mr"/>
 
 
     </LinearLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/clBottomCreateScheduleManagement"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/_20sdp"
-        android:orientation="horizontal"
-        android:elevation="@dimen/_10sdp"
-        android:background="@color/white"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <LinearLayout
-            android:id="@+id/llTotVisitsCreateScheduleManagement"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Total Request"
-                android:textColor="@color/black2"
-                android:textSize="@dimen/_10ssp"
-                android:fontFamily="@font/poppinsregular"/>
-
-            <TextView
-                android:id="@+id/tv_total_mp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:textColor="@color/primary_color"
-                android:textSize="@dimen/_20ssp"
-                android:fontFamily="@font/poppinsbold"/>
-
-        </LinearLayout>
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:visibility="visible"
-            android:id="@+id/btnSubmitDisableCreateScheduleManagement"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Submit"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_12ssp"
-            android:fontFamily="@font/poppinssemibold"
-            android:background="@drawable/bg_gray_btn"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/llTotVisitsCreateScheduleManagement"
-            app:layout_constraintBottom_toBottomOf="@id/llTotVisitsCreateScheduleManagement"/>
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:visibility="invisible"
-            android:id="@+id/btnSubmitCreateScheduleManagement"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Submit"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_12ssp"
-            android:fontFamily="@font/poppinssemibold"
-            android:background="@drawable/bg_secondary"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/llTotVisitsCreateScheduleManagement"
-            app:layout_constraintBottom_toBottomOf="@id/llTotVisitsCreateScheduleManagement"/>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

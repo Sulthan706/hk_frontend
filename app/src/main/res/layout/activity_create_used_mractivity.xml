@@ -36,6 +36,22 @@
     </com.google.android.material.appbar.MaterialToolbar>
 
     <com.google.android.material.textfield.MaterialAutoCompleteTextView
+        android:id="@+id/tv_user"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:layout_marginTop="12dp"
+        android:inputType="none"
+        android:background="@drawable/bg_field_disable"
+        android:fontFamily="@font/poppinsregular"
+        android:gravity="center_vertical"
+        android:padding="@dimen/_12sdp"
+        android:hint="Name"
+        android:textColor="@color/black2"
+        android:textSize="@dimen/_10ssp"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"/>
+
+    <com.google.android.material.textfield.MaterialAutoCompleteTextView
         android:id="@+id/tv_item"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -49,7 +65,7 @@
         android:hint="Select Item"
         android:textColor="@color/black2"
         android:textSize="@dimen/_10ssp"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar"/>
+        app:layout_constraintTop_toBottomOf="@+id/tv_user"/>
 
     <com.google.android.material.textfield.MaterialAutoCompleteTextView
         android:id="@+id/tv_unit"
@@ -78,10 +94,26 @@
         android:fontFamily="@font/poppinsregular"
         android:gravity="center_vertical"
         android:padding="@dimen/_12sdp"
-        android:hint="Jumlah"
+        android:hint="Quantity"
         android:textColor="@color/black2"
         android:textSize="@dimen/_10ssp"
         app:layout_constraintTop_toBottomOf="@+id/tv_unit"/>
+
+    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+        android:id="@+id/tv_location"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:layout_marginTop="12dp"
+        android:inputType="none"
+        android:background="@drawable/bg_field"
+        android:fontFamily="@font/poppinsregular"
+        android:gravity="center_vertical"
+        android:padding="@dimen/_12sdp"
+        android:hint="Select Location"
+        android:textColor="@color/black2"
+        android:textSize="@dimen/_10ssp"
+        app:layout_constraintTop_toBottomOf="@+id/tv_type"/>
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnSubmitCreateScheduleManagement"

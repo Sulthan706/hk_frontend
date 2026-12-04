@@ -81,6 +81,10 @@ class ListWeeklyProgressActivity : AppCompatActivity() {
         setContentView(binding.root)
         setupEdgeToEdge(binding.root,null)
         initView()
+
+        binding.fabAdd.setOnClickListener {
+            startActivity(Intent(this, FormWeeklyProgressActivity::class.java))
+        }
     }
 
     private fun initView(){

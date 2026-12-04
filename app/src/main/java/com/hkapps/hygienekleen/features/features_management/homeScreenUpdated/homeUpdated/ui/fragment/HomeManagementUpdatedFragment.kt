@@ -90,6 +90,11 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.messaging.FirebaseMessaging
+import com.hkapps.hygienekleen.databinding.BottomSheetHomeMenuBinding
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.CreateMRActivity
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.DashboardMRActivity
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.DeliveryOrderActivity
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.UsedMRActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -159,6 +164,12 @@ class HomeManagementUpdatedFragment : Fragment() {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            if (task.isSuccessful) {
+                val token = task.result
+                Log.d("FCM_TOKEN", "New Token: $token") // 👈 salin ini!
+            }
+        }
 
         // set appbar color white
         activity?.window!!.statusBarColor = ContextCompat.getColor(requireActivity(), R.color.white)
@@ -268,23 +279,23 @@ class HomeManagementUpdatedFragment : Fragment() {
         }
 
         // show popup notif from visit duration
-        if (levelPosition != 20 || userLevel != "BOD" || userLevel == "CEO" || !isVp) {
-            if (idRkbOperation != 0) {
-                when (visitDurationStatus) {
-                    "Extended Exceeded" -> {
-                        showDialogExtendedVisitExceeded()
-                        fcmNotif("rkb_visit_$userId")
-                        fcmNotifUnsubs("rkb_visit_$userId")
-                    }
-
-                    "Visit Exceeded" -> {
-                        showDialogVisitDurationExceeded()
-                        fcmNotif("rkb_visit_$userId")
-                        fcmNotifUnsubs("rkb_visit_$userId")
-                    }
-                }
-            }
-        }
+//        if (levelPosition != 20 || userLevel != "BOD" || userLevel == "CEO" || !isVp) {
+//            if (idRkbOperation != 0) {
+//                when (visitDurationStatus) {
+//                    "Extended Exceeded" -> {
+//                        showDialogExtendedVisitExceeded()
+//                        fcmNotif("rkb_visit_$userId")
+//                        fcmNotifUnsubs("rkb_visit_$userId")
+//                    }
+//
+//                    "Visit Exceeded" -> {
+//                        showDialogVisitDurationExceeded()
+//                        fcmNotif("rkb_visit_$userId")
+//                        fcmNotifUnsubs("rkb_visit_$userId")
+//                    }
+//                }
+//            }
+//        }
 
         // request location update
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(requireActivity())
@@ -1230,6 +1241,14 @@ class HomeManagementUpdatedFragment : Fragment() {
             // face recog
 //            checkFaceAndProfile(userId)
         }
+
+        binding.llMrBodCeo.setOnClickListener {
+            bottomSheetHomeMenu()
+        }
+
+        binding.llAlatBodCeo.setOnClickListener {
+
+        }
         binding.llProjectManagement.setOnClickListener {
             startActivity(Intent(requireActivity(), ProjectsNewManagementActivity::class.java))
         }
@@ -1766,6 +1785,61 @@ class HomeManagementUpdatedFragment : Fragment() {
         textView.setTextColor(Color.WHITE)
         textView.textSize = 14f
         snack.show()
+    }
+
+    private fun bottomSheetHomeMenu() {
+        val bottomSheet = BottomSheetDialog(requireContext())
+        val view = BottomSheetHomeMenuBinding.inflate(layoutInflater)
+        bottomSheet.apply {
+            view.apply {
+                setContentView(view.root)
+                ivClose.setOnClickListener {
+                    dismiss()
+                }
+
+                tvApprove.text = "Approve MR"
+
+                linearTimku.setOnClickListener {
+                    startActivity(
+                        Intent(
+                            requireActivity(),
+                            ListAllProjectManagementActivity::class.java
+                        ).also {
+                            it.putExtra("type", "mr-approve")
+                        }
+                    )
+                }
+
+                linearCftalk.setOnClickListener {
+                    startActivity(
+                        Intent(
+                            requireActivity(),
+                            ListAllProjectManagementActivity::class.java
+                        ).also {
+                            it.putExtra("type", "mr-do")
+                        }
+                    )
+
+                }
+
+                linearBakMesin.setOnClickListener {
+                    startActivity(
+                        Intent(
+                            requireActivity(),
+                            ListAllProjectManagementActivity::class.java
+                        ).also {
+                            it.putExtra("type", "mr-used")
+                        }
+                    )
+                }
+
+                linearRequestMp.setOnClickListener {
+                    startActivity(Intent(requireContext(), DashboardMRActivity::class.java))
+                }
+
+            }
+            show()
+        }
     }
 
     override fun onDestroy() {

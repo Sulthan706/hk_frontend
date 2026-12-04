@@ -563,7 +563,6 @@ class PeriodicVendorResultImageActivity : AppCompatActivity() {
         override fun handleOnBackPressed() {
             finish()
         }
-
     }
 
 

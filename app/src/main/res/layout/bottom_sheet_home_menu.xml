@@ -88,6 +88,7 @@
                     </androidx.cardview.widget.CardView>
 
                     <TextView
+                        android:id="@+id/tv_approve"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppinsregular"
@@ -161,7 +162,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppinsregular"
-                        android:text="Checklist"
+                        android:text="Delivery\nOrder"
                         android:textColor="@color/black2"
                         android:textAlignment="center"
                         android:layout_marginTop="8dp"

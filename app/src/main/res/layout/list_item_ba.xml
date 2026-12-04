@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="16dp"
+    app:cardCornerRadius="4dp"
+    app:cardElevation="4dp"
+
+    app:strokeWidth="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            android:layout_width="10dp"
+            android:layout_height="40dp"
+            android:background="@drawable/toolview"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="10dp"
+            android:layout_marginStart="-6dp"/>
+
+       <androidx.constraintlayout.widget.ConstraintLayout
+           android:layout_width="match_parent"
+           android:layout_height="match_parent"
+           android:padding="16dp">
+
+           <!-- Photo Profile -->
+           <de.hdodenhof.circleimageview.CircleImageView
+               android:id="@+id/ivEmployeePhoto"
+               android:layout_width="64dp"
+               android:layout_height="64dp"
+               android:src="@drawable/profile_default"
+               app:civ_border_width="2dp"
+               app:civ_border_color="@color/primary_color"
+               app:layout_constraintStart_toStartOf="parent"
+               app:layout_constraintTop_toTopOf="parent" />
+
+           <!-- Bookmark Icon -->
+           <ImageView
+               android:id="@+id/ivBookmark"
+               android:layout_width="32dp"
+               android:layout_height="32dp"
+               android:src="@drawable/ic_approval"
+               app:tint="@color/primary_color"
+               app:layout_constraintEnd_toEndOf="parent"
+               app:layout_constraintTop_toTopOf="parent" />
+
+           <!-- Label "Karyawan" -->
+           <TextView
+               android:id="@+id/tvLabelKaryawan"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:text="Karyawan"
+               android:textColor="@color/gray_dark"
+               android:textSize="11sp"
+               android:fontFamily="@font/poppinsregular"
+               android:layout_marginStart="12dp"
+               android:layout_marginTop="2dp"
+               app:layout_constraintStart_toEndOf="@id/ivEmployeePhoto"
+               app:layout_constraintTop_toTopOf="@id/ivEmployeePhoto" />
+
+           <!-- Employee Name -->
+           <TextView
+               android:id="@+id/tvEmployeeName"
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="SYAHRIZAL"
+               android:textColor="@color/black"
+               android:textSize="18sp"
+               android:textStyle="bold"
+               android:fontFamily="@font/poppinssemibold"
+               android:layout_marginStart="12dp"
+               android:layout_marginEnd="8dp"
+               android:maxLines="1"
+               android:ellipsize="end"
+               app:layout_constraintEnd_toStartOf="@id/ivBookmark"
+               app:layout_constraintStart_toEndOf="@id/ivEmployeePhoto"
+               app:layout_constraintTop_toBottomOf="@id/tvLabelKaryawan" />
+
+           <TextView
+               android:id="@+id/tv_reason_type"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:text="Tipe alasan : "
+               android:textColor="@color/gray_dark"
+               android:textSize="11sp"
+               android:fontFamily="@font/poppinsregular"
+               android:layout_marginStart="12dp"
+               android:layout_marginTop="2dp"
+               app:layout_constraintStart_toEndOf="@id/ivEmployeePhoto"
+               app:layout_constraintTop_toBottomOf="@id/tvEmployeeName"/>
+
+           <TextView
+               android:id="@+id/tv_reason_type_text"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:text="Tipe alasan : "
+               android:textColor="@color/gray_dark"
+               android:textSize="11sp"
+               android:fontFamily="@font/poppinsregular"
+               android:layout_marginStart="12dp"
+               android:layout_marginTop="2dp"
+               app:layout_constraintStart_toEndOf="@id/tv_reason_type"
+               app:layout_constraintTop_toBottomOf="@id/tvEmployeeName"/>
+
+           <TextView
+               android:id="@+id/tv_reason"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:text="Tipe : "
+               android:textColor="@color/gray_dark"
+               android:textSize="11sp"
+               android:fontFamily="@font/poppinsregular"
+               android:layout_marginStart="12dp"
+               android:layout_marginTop="2dp"
+               app:layout_constraintStart_toEndOf="@id/ivEmployeePhoto"
+               app:layout_constraintTop_toBottomOf="@id/tv_reason_type"/>
+
+           <TextView
+               android:id="@+id/tv_reason_text"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:text="Tipe alasan : "
+               android:textColor="@color/gray_dark"
+               android:textSize="11sp"
+               android:fontFamily="@font/poppinsregular"
+               android:layout_marginStart="12dp"
+               android:layout_marginTop="2dp"
+               app:layout_constraintStart_toEndOf="@id/tv_reason_type"
+               app:layout_constraintTop_toBottomOf="@id/tv_reason_type"/>
+
+
+           <!-- Divider -->
+           <View
+               android:id="@+id/divider"
+               android:layout_width="0dp"
+               android:layout_height="1dp"
+               android:background="#F5F6F8"
+               android:layout_marginTop="16dp"
+               app:layout_constraintStart_toStartOf="parent"
+               app:layout_constraintEnd_toEndOf="parent"
+               app:layout_constraintTop_toBottomOf="@id/tv_reason" />
+
+           <!-- Location Icon -->
+           <ImageView
+               android:id="@+id/ivLocation"
+               android:layout_width="20dp"
+               android:layout_height="20dp"
+               android:src="@drawable/ic_lokasi"
+               app:tint="@color/gray_dark"
+               android:layout_marginTop="16dp"
+               app:layout_constraintStart_toStartOf="parent"
+               app:layout_constraintTop_toBottomOf="@id/divider" />
+
+           <!-- Location Text -->
+           <TextView
+               android:id="@+id/tvLocation"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:text="Jakarta Selatan, Jakarta"
+               android:textColor="@color/gray_dark"
+               android:textSize="10sp"
+               android:fontFamily="@font/poppinsregular"
+               android:layout_marginStart="8dp"
+               android:maxLines="1"
+               android:ellipsize="end"
+               app:layout_constraintStart_toEndOf="@id/ivLocation"
+               app:layout_constraintTop_toTopOf="@id/ivLocation"
+               app:layout_constraintBottom_toBottomOf="@id/ivLocation" />
+
+           <TextView
+               android:id="@+id/tv_divider"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:text="|"
+               android:textColor="@color/gray_dark"
+               android:textSize="13sp"
+               android:fontFamily="@font/poppinsregular"
+               android:layout_marginStart="8dp"
+               android:maxLines="1"
+               android:ellipsize="end"
+               app:layout_constraintStart_toEndOf="@id/tvLocation"
+               app:layout_constraintTop_toTopOf="@id/ivLocation"
+               app:layout_constraintBottom_toBottomOf="@id/ivLocation" />
+
+           <TextView
+               android:id="@+id/tvDate"
+               android:layout_width="0dp"
+               android:layout_height="wrap_content"
+               android:text="13 Des 2025"
+               android:textColor="@color/gray_dark"
+               android:textSize="10sp"
+               android:fontFamily="@font/poppinsregular"
+               android:layout_marginStart="8dp"
+               android:maxLines="1"
+               android:ellipsize="end"
+               app:layout_constraintStart_toEndOf="@id/tv_divider"
+               app:layout_constraintEnd_toEndOf="parent"
+               app:layout_constraintTop_toTopOf="@id/ivLocation"
+               app:layout_constraintBottom_toBottomOf="@id/ivLocation" />
+
+       </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

@@ -21,7 +21,10 @@ import com.hkapps.hygienekleen.features.features_management.homescreen.cftalk.ui
 import com.hkapps.hygienekleen.features.features_management.homescreen.closing.ui.activity.ClosingAreaManagementActivity
 import com.hkapps.hygienekleen.features.features_management.homescreen.closing.viewmodel.ClosingManagementViewModel
 import com.hkapps.hygienekleen.features.features_management.homescreen.monthlyworkreportmanagement.ui.activity.PeriodicManagementHomeActivity
+import com.hkapps.hygienekleen.features.features_management.homescreen.operational.model.listoperationalbyprojectcode.Content
 import com.hkapps.hygienekleen.features.features_management.homescreen.operational.ui.activity.ListOperationalProfileProjectActivity
+import com.hkapps.hygienekleen.features.features_management.homescreen.operational.ui.adapter.ListOperationalProfileProjectAdapter
+import com.hkapps.hygienekleen.features.features_management.homescreen.operational.viewmodel.OperationalManagementViewModel
 import com.hkapps.hygienekleen.features.features_management.myteam.ui.activity.ListMangementMgmntActivity
 import com.hkapps.hygienekleen.features.features_management.project.viewmodel.ProjectManagementViewModel
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.viewmodel.HomeViewModel
@@ -54,6 +57,10 @@ class ProfileProjectManagementActivity : AppCompatActivity() {
         ViewModelProvider(this)[ClosingManagementViewModel::class.java]
     }
 
+    private val operationViewModel: OperationalManagementViewModel by lazy {
+        ViewModelProviders.of(this).get(OperationalManagementViewModel::class.java)
+    }
+
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,6 +77,7 @@ class ProfileProjectManagementActivity : AppCompatActivity() {
             // finally change the color
             window.statusBarColor = ContextCompat.getColor(this, R.color.secondary_color)
             binding.rlHeader.setBackgroundResource(R.drawable.bg_profile_project_secondary)
+            binding.llBAProfileProjectMgmnt.visibility = View.GONE
         } else {
             binding.clClientProfileProjectMgmnt.setOnClickListener {
                 val i = Intent(this, ListClientProjectManagementActivity::class.java)
@@ -125,6 +133,12 @@ class ProfileProjectManagementActivity : AppCompatActivity() {
             startActivity(i)
         }
 
+        binding.clBAProfileProjectMgmnt.setOnClickListener {
+            CarefastOperationPref.saveString(CarefastOperationPrefConst.PROJECT_ID_PROJECT_MANAGEMENT, projectCode)
+            val i = Intent(this, BeritaAcaraActivity::class.java)
+            startActivity(i)
+        }
+
         // list client
 
 
@@ -144,6 +158,8 @@ class ProfileProjectManagementActivity : AppCompatActivity() {
         loadDataCtalkValidate()
         loadData()
         setObserver()
+        getDataAbsent()
+        getDatBA()
         Handler().postDelayed({
             getDataClosing()
         },1000)
@@ -178,6 +194,38 @@ class ProfileProjectManagementActivity : AppCompatActivity() {
             }
         }
     }
+
+    private fun getDatBA(){
+        viewModel.getBA(projectId)
+        viewModel.BAModel.observe(this){
+            if(it.code == 200){
+                binding.tvTotalBAProfileProjectMgmnt.text = it.data.size.toString()
+            }
+        }
+    }
+
+    private fun getDataAbsent() {
+        operationViewModel.getListOperationalByProjectCode("All", projectId, 0)
+        operationViewModel.getListOperationalByProjectCodeResponse().observe(this) { response ->
+            if (response.code == 200) {
+                val hasAbsent = response.data.content.any { content ->
+                    content.listDailyAttendance.any { daily ->
+                        daily.statusAttendance == "TIDAK_HADIR" ||
+                                daily.statusAttendance == "BELUM_ABSEN" ||
+                                daily.statusAttendance == "LUPA_ABSEN"
+                    }
+                }
+
+                if (hasAbsent) {
+                    binding.clOperationalProfileProjectMgmnt.setBackgroundResource(R.drawable.background_selected_red)
+                }
+
+            } else {
+                Toast.makeText(this, "Terjadi kesalahan", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
 
 
     private fun getYesterdayDate(): String {

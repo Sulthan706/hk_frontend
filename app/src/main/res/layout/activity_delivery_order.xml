@@ -35,92 +35,123 @@
 
     </com.google.android.material.appbar.MaterialToolbar>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@+id/clBottomCreateScheduleManagement"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
 
-        <HorizontalScrollView
-            android:id="@+id/table_view"
+        <LinearLayout
+            android:id="@+id/linear_tab"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginLeft="8dp"
-            android:layout_marginRight="8dp"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="30dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/tv_copyright_history_closing">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_margin="8dp">
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerViewMovieList"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/tab_container_background"
+                android:padding="4dp">
+
+                <TextView
+                    android:id="@+id/tab_used"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:text="Reality"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/poppinsregular"
+                    android:textColor="@color/white"
+                    android:background="@drawable/tab_selected_background"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_margin="2dp" />
+
+                <TextView
+                    android:id="@+id/tab_history"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:text="Out Standing"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/poppinsregular"
+                    android:background="@android:color/transparent"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_margin="2dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_request_mp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clBottomCreateScheduleManagement"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_20sdp"
+        android:orientation="horizontal"
+        android:elevation="@dimen/_10sdp"
+        android:background="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/llTotVisitsCreateScheduleManagement"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false"
-                tools:listitem="@layout/table_list_item" />
+                android:text="Total Item"
+                android:textColor="@color/black2"
+                android:textSize="@dimen/_10ssp"
+                android:fontFamily="@font/poppinsregular"/>
 
-        </HorizontalScrollView>
+            <TextView
+                android:id="@+id/tv_total_mp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/primary_color"
+                android:textSize="@dimen/_20ssp"
+                android:fontFamily="@font/poppinsbold"/>
 
-        <TextView
-            android:id="@+id/tv_page_history_closing"
+        </LinearLayout>
+
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSubmitCreateScheduleManagement"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_10sdp"
-            android:text="Showing ..."
-            android:textColor="@color/black3"
-            android:textSize="@dimen/_9ssp"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/poppinsregular"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/tv_copyright_history_closing"/>
-
-        <ImageView
-            android:id="@+id/ivNextAbsenceReportManagement"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/_10sdp"
-            android:src="@drawable/ic_next_greys"
-            app:layout_constraintBottom_toTopOf="@id/tv_copyright_history_closing"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <ImageView
-            android:id="@+id/ivPrevAbsenceReportManagement"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/_4sdp"
-            android:src="@drawable/ic_prev_greys"
-            app:layout_constraintBottom_toTopOf="@id/tv_copyright_history_closing"
-            app:layout_constraintEnd_toStartOf="@id/ivNextAbsenceReportManagement"/>
-
-        <TextView
-            android:id="@+id/tv_copyright_history_closing"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/_12sdp"
-            android:text="Copyright ©2022 PT Hygiene Kleen. All Rights Reserved."
-            android:textAlignment="center"
-            android:textColor="@color/black3"
-            android:textSize="@dimen/_9ssp"
-            android:fontFamily="@font/poppinsregular"
-            app:layout_constraintBottom_toBottomOf="parent"/>
-
-        <TextView
-            android:id="@+id/tv_empty_data"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_10sdp"
-            android:text="Tidak ada data"
-            android:textColor="@color/black3"
+            android:text="Approve"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
             android:textSize="@dimen/_12ssp"
-            android:visibility="gone"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:fontFamily="@font/poppinsregular"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            android:fontFamily="@font/poppinssemibold"
+            android:background="@drawable/bg_secondary"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/llTotVisitsCreateScheduleManagement"
+            app:layout_constraintBottom_toBottomOf="@id/llTotVisitsCreateScheduleManagement"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

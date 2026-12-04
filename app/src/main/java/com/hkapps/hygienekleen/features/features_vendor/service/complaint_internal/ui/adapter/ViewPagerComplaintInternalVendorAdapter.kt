@@ -9,7 +9,7 @@ import com.hkapps.hygienekleen.features.features_vendor.service.complaint_intern
 class ViewPagerComplaintInternalVendorAdapter(fm: FragmentManager, val context: Context): FragmentPagerAdapter(fm) {
 
     override fun getCount(): Int {
-        return 5
+        return 6
     }
 
     override fun getItem(position: Int): Fragment {
@@ -20,6 +20,7 @@ class ViewPagerComplaintInternalVendorAdapter(fm: FragmentManager, val context: 
             2 -> fragment = OngoingComplaintInternalVendorFragment()
             3 -> fragment = DoneComplaintInternalVendorFragment()
             4 -> fragment = CloseComplaintInternalVendorFragment()
+            5 -> fragment = DailyWorkerFragment()
         }
         return fragment!!
     }
@@ -32,6 +33,7 @@ class ViewPagerComplaintInternalVendorAdapter(fm: FragmentManager, val context: 
             2 -> title = "Dikerjakan"
             3 -> title = "Selesai"
             4 -> title = "Tutup"
+            5 -> title = "Daily Progress"
         }
         return title
     }

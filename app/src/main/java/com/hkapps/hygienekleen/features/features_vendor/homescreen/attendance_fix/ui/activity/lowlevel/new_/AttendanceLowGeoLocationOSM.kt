@@ -396,7 +396,7 @@ class AttendanceLowGeoLocationOSM : AppCompatActivity(), GoogleApiClient.Connect
                                     "Please wait, schedule not available" -> {
                                         showDialognoLoad(this.getString(R.string.belum_waktunya))
                                     }
-                                    "Sorry your schedule over 60 minutes" -> {
+                                    "Sorry your schedule over 30 minutes" -> {
                                         showDialognoLoad(this.getString(R.string.waktunya_lewat))
                                     }
                                     "Scan in available" -> {

@@ -12,5 +12,6 @@ data class ListHistoryUsedData(
     val quantityItem : Int,
     val namaSatuan : String,
     val namaPengguna : String,
+    val namaLokasi : String,
     val tanggalDigunakan : String
 )

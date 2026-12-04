@@ -80,6 +80,32 @@
                 android:textColorHint="@color/grey2"
                 android:fontFamily="@font/poppinsregular"/>
 
+<!--            <com.chivorn.smartmaterialspinner.SmartMaterialSpinner-->
+<!--                android:id="@+id/et_location"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:background="@drawable/btn_area"-->
+<!--                android:paddingHorizontal="@dimen/_10sdp"-->
+<!--                android:spinnerMode="dropdown"-->
+<!--                app:smsp_arrowColor="@color/grayTxt"-->
+<!--                app:smsp_arrowPaddingBottom="@dimen/_5sdp"-->
+<!--                app:smsp_arrowPaddingLeft="@dimen/_1sdp"-->
+<!--                app:smsp_enableFloatingLabel="false"-->
+<!--                app:smsp_floatingLabelColor="@color/white"-->
+<!--                app:smsp_floatingLabelText="Pilih area"-->
+<!--                android:layout_marginHorizontal="@dimen/_20sdp"-->
+<!--                app:smsp_hint="Pilih Lokasi"-->
+<!--                app:smsp_hintColor="@color/grayTxt"-->
+<!--                app:smsp_hintSize="@dimen/_10sdp"-->
+<!--                app:smsp_isSearchable="true"-->
+<!--                app:smsp_itemColor="@color/grayTxt"-->
+<!--                app:smsp_itemListColor="@color/grayTxt"-->
+<!--                app:smsp_itemListHintBackgroundColor="#808080"-->
+<!--                app:smsp_itemListHintColor="@color/primary_color"-->
+<!--                app:smsp_multilineError="false"-->
+<!--                app:smsp_selectedItemListColor="@color/grayTxt"-->
+<!--                app:smsp_underlineColor="#F5F6F8" />-->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

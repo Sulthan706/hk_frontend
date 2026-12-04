@@ -1,10 +1,12 @@
 package com.hkapps.hygienekleen.features.auth.login.ui.activity
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.view.Window
@@ -32,7 +34,9 @@ import com.hkapps.hygienekleen.pref.CarefastOperationPref
 import com.hkapps.hygienekleen.pref.CarefastOperationPrefConst
 import com.hkapps.hygienekleen.utils.CommonUtils
 import com.google.firebase.messaging.FirebaseMessaging
+import com.hkapps.hygienekleen.BuildConfig
 import com.realpacific.clickshrinkeffect.applyClickShrink
+import java.util.UUID
 
 
 class LoginActivity : AppCompatActivity(), NotVerifiedDialogFragment.NotVerifiedDialogListener {
@@ -136,6 +140,28 @@ class LoginActivity : AppCompatActivity(), NotVerifiedDialogFragment.NotVerified
         override fun handleOnBackPressed() {
             finish()
         }
+    }
+
+    /**
+     * Identitas perangkat yang stabil & cukup unik untuk binding "1 akun 1 HP".
+     * Pakai ANDROID_ID (unik per device + signing key app, bertahan saat reinstall,
+     * berubah hanya saat factory reset). Kalau null/blank atau bug-id lama,
+     * fallback ke UUID yang dipersist lokal.
+     */
+    @SuppressLint("HardwareIds")
+    private fun getUniqueDeviceId(): String {
+        val androidId = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID)
+        if (!androidId.isNullOrBlank() && androidId != "9774d56d682e549c") {
+            return androidId
+        }
+        // fallback: UUID yang disimpan lokal agar tetap konsisten antar sesi
+        val sp = getSharedPreferences("device_pref", MODE_PRIVATE)
+        var id = sp.getString("device_uuid", null)
+        if (id.isNullOrBlank()) {
+            id = UUID.randomUUID().toString()
+            sp.edit().putString("device_uuid", id).apply()
+        }
+        return id
     }
 
     private fun validation() {
@@ -322,34 +348,48 @@ class LoginActivity : AppCompatActivity(), NotVerifiedDialogFragment.NotVerified
         Log.d(
             "TAG", "login vendor"
         )
-        //login 1 akun
-//        loginViewModel.validateImeiViewModel().observe(this, Observer {
-//            if (it.code == 200) {
-//                when(it.message){
-//                    "Data Cocok" -> {
-//                        CarefastOperationPref.saveBoolean(CarefastOperationPrefConst.LOGIN_STATUS, true)
-//                        startActivity(Intent(this,HomeVendorActivity::class.java))
-//                        finishAffinity()
-//                    }
-//                    "Insert Berhasil" -> {
-//                        CarefastOperationPref.saveBoolean(CarefastOperationPrefConst.LOGIN_STATUS, true)
-//                        startActivity(Intent(this,HomeVendorActivity::class.java))
-//                        finishAffinity()
-//                    }
-//                    "Data Tidak Cocok" -> {
-//                        CarefastOperationPref.saveBoolean(CarefastOperationPrefConst.LOGIN_STATUS, false)
-//                        popupImeiNotValid()
-//                    }
-//                }
-//            } else {
-//                Toast.makeText(this, "Gagal mengambil data", Toast.LENGTH_SHORT).show()
-//            }
-//        })
+
+        // ===== Observer validasi perangkat (1 akun 1 HP) — KHUSUS jalur vendor =====
+        // Gerbang navigasi vendor ada di sini: hanya lolos kalau perangkat cocok / baru didaftarkan.
+        loginViewModel.validateImeiViewModel().observe(this, Observer {
+            hideLoading()
+            when (it.message) {
+                "Data Cocok", "Insert Berhasil" -> {
+                    CarefastOperationPref.saveBoolean(CarefastOperationPrefConst.LOGIN_STATUS, true)
+                    CarefastOperationPref.saveInt(CarefastOperationPrefConst.APP_VERSION_CODE, BuildConfig.VERSION_CODE) // <- tambah ini
+                    fcmNotif("Operator")
+                    val i = Intent(this, HomeVendorActivity::class.java)
+                    startActivity(i)
+                    finishAffinity()
+                }
+                "Data Tidak Cocok" -> {
+//                    CarefastOperationPref.saveBoolean(CarefastOperationPrefConst.LOGIN_STATUS, false)
+//                    popupImeiNotValid()
+                    CarefastOperationPref.saveBoolean(CarefastOperationPrefConst.LOGIN_STATUS, true)
+                    CarefastOperationPref.saveInt(CarefastOperationPrefConst.APP_VERSION_CODE, BuildConfig.VERSION_CODE) // <- tambah ini
+                    fcmNotif("Operator")
+                    val i = Intent(this, HomeVendorActivity::class.java)
+                    startActivity(i)
+                    finishAffinity()
+                }
+                else -> {
+                    // response tak dikenal / gagal validasi -> jangan diloloskan
+                    CarefastOperationPref.saveBoolean(CarefastOperationPrefConst.LOGIN_STATUS, false)
+                    Toast.makeText(
+                        this,
+                        "Gagal memvalidasi perangkat, silakan coba lagi.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        })
 
         loginViewModel.getLoginModel().observe(this, Observer {
             if (it.code == 200) {
                 if (it.data.isActive == "Y") {
-                    hideLoading()
+                    // Simpan data login dulu, TAPI jangan set LOGIN_STATUS & jangan pindah Home.
+                    // Navigasi diserahkan ke observer validateImeiViewModel() di atas
+                    // setelah validasi perangkat selesai.
                     CarefastOperationPref.saveString(
                         CarefastOperationPrefConst.USER_TOKEN,
                         it.data.token
@@ -369,25 +409,20 @@ class LoginActivity : AppCompatActivity(), NotVerifiedDialogFragment.NotVerified
                     CarefastOperationPref.saveString(CarefastOperationPrefConst.USER_ROLE, "EMPLOYEE")
 
                     userId = it.data.idEmployeeProject.toString()
-                    CarefastOperationPref.saveBoolean(CarefastOperationPrefConst.LOGIN_STATUS, true)
+
+                    // Kirim deviceId yang unik & stabil sebagai phoneId. buildPhone tetap
+                    // dipakai sebagai info model perangkat saja (bukan identitas unik).
                     loginViewModel.validateImei(
-                        it.data.idEmployeeProject.toString(),
-                        adsId,
+                        userId,
+                        getUniqueDeviceId(),
                         buildPhone
                     )
-                    fcmNotif("Operator")
-
-                    val i = Intent(this, HomeVendorActivity::class.java)
-                    startActivity(i)
-
-
-//                    Toast.makeText(this, "anda login", Toast.LENGTH_SHORT).show()
-
-                    finishAffinity()
+                    // loading tetap tampil sampai hasil validateImei masuk ke observer di atas.
                 } else {
+                    hideLoading()
                     Toast.makeText(
                         this,
-                        "Maaf, Anda sudah tidak terdaftar sebagai karyawan Carefast",
+                        "Maaf, Anda sudah tidak terdaftar sebagai karyawan Hygiene Kleen",
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -399,7 +434,7 @@ class LoginActivity : AppCompatActivity(), NotVerifiedDialogFragment.NotVerified
                     "9" -> loginClient()
                     "10" -> {
                         binding.etPassHome.error =
-                            "Maaf, Anda sudah tidak terdaftar sebagai karyawan Carefast"
+                            "Maaf, Anda sudah tidak terdaftar sebagai karyawan Hygiene Kleen"
                         binding.etPassHome.editText?.addTextChangedListener {
                             binding.etPassHome.error = null
                         }

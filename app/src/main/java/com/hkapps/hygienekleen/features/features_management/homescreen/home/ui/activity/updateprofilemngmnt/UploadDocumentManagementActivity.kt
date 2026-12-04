@@ -1,9 +1,7 @@
 package com.hkapps.hygienekleen.features.features_management.homescreen.home.ui.activity.updateprofilemngmnt
 
 import android.Manifest
-import android.app.Activity
 import android.app.Dialog
-import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -15,13 +13,12 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
-import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContract
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -33,8 +30,6 @@ import com.hkapps.hygienekleen.BuildConfig
 import com.hkapps.hygienekleen.R
 import com.hkapps.hygienekleen.databinding.ActivityUploadDocumentManagementBinding
 import com.hkapps.hygienekleen.features.features_management.homescreen.home.viewmodel.HomeManagementViewModel
-import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.updateprofile.ChangeDocumentActivity
-import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.updateprofile.UploadDocumentPhotoActivity
 import com.hkapps.hygienekleen.pref.CarefastOperationPref
 import com.hkapps.hygienekleen.pref.CarefastOperationPrefConst
 import com.hkapps.hygienekleen.utils.CommonUtils
@@ -60,21 +55,24 @@ class UploadDocumentManagementActivity : AppCompatActivity() {
         CarefastOperationPref.loadString(CarefastOperationPrefConst.MEDIA_OPENER, "")
 
     private var loadingDialog: Dialog? = null
+    private var latestTmpUri: Uri? = null
+
+    companion object {
+        const val CAMERA_REQ = 101
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         binding = ActivityUploadDocumentManagementBinding.inflate(layoutInflater)
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        setupEdgeToEdge(binding.root,null)
+        setupEdgeToEdge(binding.root, null)
+
         val window: Window = this.window
-        // clear FLAG_TRANSLUCENT_STATUS flag:
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-        // add FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS flag to the window
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-        // finally change the color
         window.statusBarColor = ContextCompat.getColor(this, R.color.primary_color)
 
-        //validasi gallery or photo
+        // Validasi gallery or photo
         if (openMedia == "gallery") {
             setupPermissionsGallery()
         } else {
@@ -82,7 +80,7 @@ class UploadDocumentManagementActivity : AppCompatActivity() {
         }
 
         setObserver()
-        // set on click button check out
+
         var flag = 1
         binding.btnUploadDocument.setOnClickListener {
             if (flag == 1) {
@@ -96,9 +94,8 @@ class UploadDocumentManagementActivity : AppCompatActivity() {
             }
             flag = 0
         }
-        //oncreate
     }
-    //fun
+
     private fun setObserver() {
         homeManagementViewModel.uploadDocumentManagementViewModel().observe(this) {
             if (it.code == 200) {
@@ -112,27 +109,33 @@ class UploadDocumentManagementActivity : AppCompatActivity() {
         }
     }
 
-    //setup open gallery
+    // ========== GALLERY: Photo Picker (NO PERMISSION NEEDED) ==========
     private fun setupPermissionsGallery() {
-        val permission = ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA)
-        if (permission != PackageManager.PERMISSION_GRANTED) {
-            makeRequest()
+        // Langsung buka photo picker, tidak perlu permission lagi!
+        openPhotoPicker()
+    }
+
+    // Photo Picker modern - bekerja di semua versi Android
+    private val pickMedia = registerForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            Glide.with(applicationContext).load(uri).into(binding.ivResultSelfie)
+            binding.llResultSelfie.visibility = View.VISIBLE
         } else {
-            galleryValidation()
+            // User cancelled selection
+            finish()
         }
     }
 
-    private fun galleryValidation(){
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
-            takeGallery()
-        } else {
-            takeGalleryLow()
-        }
+    private fun openPhotoPicker() {
+        // Hanya pilih gambar (tidak perlu READ_MEDIA_IMAGES permission!)
+        pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
 
-    //setup open camera
+    // ========== CAMERA: Masih perlu permission (ini OK untuk Play Store) ==========
     private fun setupPermissions() {
-        val permission = ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA)
+        val permission = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
         if (permission != PackageManager.PERMISSION_GRANTED) {
             makeRequest()
         } else {
@@ -140,29 +143,35 @@ class UploadDocumentManagementActivity : AppCompatActivity() {
         }
     }
 
-    //permissions
     private fun makeRequest() {
         ActivityCompat.requestPermissions(
-            this, arrayOf(android.Manifest.permission.CAMERA),
-            UploadDocumentPhotoActivity.CAMERA_REQ
+            this,
+            arrayOf(Manifest.permission.CAMERA),
+            CAMERA_REQ
         )
     }
 
-    companion object {
-        //QR cam code Req
-        const val CAMERA_REQ = 101
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == CAMERA_REQ) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                takeImage()
+            } else {
+                Toast.makeText(this, "Camera permission denied", Toast.LENGTH_SHORT).show()
+                finish()
+            }
+        }
     }
-    //ambil galeri
 
-
-
-    //Ambil foto selfie nye
     private val takeImageResult =
         registerForActivityResult(ActivityResultContracts.TakePicture()) { isSuccess ->
             if (isSuccess) {
                 latestTmpUri?.let { uri ->
                     Glide.with(applicationContext).load(uri).into(binding.ivResultSelfie)
-
                     binding.llResultSelfie.visibility = View.VISIBLE
                 }
             } else {
@@ -170,181 +179,11 @@ class UploadDocumentManagementActivity : AppCompatActivity() {
             }
         }
 
-
-    //Buat temporarynya
-    private fun createTempFiles(bitmap: Bitmap): File? {
-        val file = File(
-            this.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
-                .toString() + "_" + "photoDcument.jpeg"
-        )
-        val bos = ByteArrayOutputStream()
-        bitmap.compress(Bitmap.CompressFormat.JPEG, 20, bos)
-        val bitmapdata = bos.toByteArray()
-        //write the bytes in file
-        try {
-            val fos = FileOutputStream(file)
-            fos.write(bitmapdata)
-            fos.flush()
-            fos.close()
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-        return file
-    }
-
-    private var latestTmpUri: Uri? = null
-
-    class OpenDocumentContract(private val context: Context) : ActivityResultContract<String, Uri?>() {
-
-        override fun createIntent(context: Context, input: String): Intent {
-            return Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                type = "image/*" // specify the MIME type of the file(s) to select
-                addCategory(Intent.CATEGORY_OPENABLE) // specify that we want to open a file
-            }
-        }
-
-        private fun isImageFile(uri: Uri): Boolean {
-            // Perform validation to check if the file is an image
-            val contentResolver: ContentResolver = context.contentResolver
-            val mimeType: String? = contentResolver.getType(uri)
-            return mimeType?.startsWith("image/") == true
-        }
-
-        override fun parseResult(resultCode: Int, intent: Intent?): Uri? {
-            if (resultCode == Activity.RESULT_OK && intent != null) {
-                val uri: Uri? = intent.data
-                // Perform additional validation if needed
-                if (uri != null && isImageFile(uri)) {
-                    return uri
-                }
-            }
-            return null
-        }
-    }
-
-    private val requestPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted: Boolean ->
-        if (isGranted) {
-            // Permission is granted, launch the file picker intent
-            val openDocumentContract = OpenDocumentContract(this)
-            val resultLauncher = registerForActivityResult(openDocumentContract) { uri ->
-                uri?.let {
-                    // handle the selected file URI
-                    Glide.with(applicationContext).load(it).into(binding.ivResultSelfie)
-                    binding.llResultSelfie.visibility = View.VISIBLE
-                } ?: run {
-                    // finish activity with FLAG_ACTIVITY_CLEAR_TOP flag
-                    val intent = Intent(applicationContext, UpdateDocumentManagementActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-                    }
-                    startActivity(intent)
-                    finish()
-                }
-            }
-            resultLauncher.launch("")
-        } else {
-            // Permission is denied, show an error message
-            Toast.makeText(this, "Permission denied, please allow external storage in app settings", Toast.LENGTH_SHORT).show()
-            val settingsIntent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-            val uri = Uri.fromParts("package", packageName, null)
-            settingsIntent.data = uri
-            startActivity(settingsIntent)
-            finish()
-        }
-    }
-
-    private fun takeGallery() {
-        if (ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.READ_MEDIA_IMAGES
-            ) == PackageManager.PERMISSION_GRANTED
-        ) {
-            // Permission is already granted, launch the file picker intent
-            val openDocumentContract = OpenDocumentContract(this)
-            val resultLauncher = registerForActivityResult(openDocumentContract) { uri ->
-                uri?.let {
-                    // handle the selected file URI
-                    Glide.with(applicationContext).load(it).into(binding.ivResultSelfie)
-                    binding.llResultSelfie.visibility = View.VISIBLE
-                } ?: run {
-                    // finish activity with FLAG_ACTIVITY_CLEAR_TOP flag
-                    val intent = Intent(applicationContext, UpdateDocumentManagementActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-                    }
-                    startActivity(intent)
-                    finish()
-                }
-            }
-            resultLauncher.launch("")
-        } else {
-            // Permission is not granted, request permission
-            requestPermissionLauncher.launch(
-                Manifest.permission.READ_EXTERNAL_STORAGE
-            )
-        }
-    }
-    private fun takeGalleryLow() {
-        if (ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.READ_EXTERNAL_STORAGE
-            ) == PackageManager.PERMISSION_GRANTED
-        ) {
-            // Permission is already granted, launch the file picker intent
-            val openDocumentContract = OpenDocumentContract(this)
-            val resultLauncher = registerForActivityResult(openDocumentContract) { uri ->
-                uri?.let {
-                    // handle the selected file URI
-                    Glide.with(applicationContext).load(it).into(binding.ivResultSelfie)
-                    binding.llResultSelfie.visibility = View.VISIBLE
-                } ?: run {
-                    // finish activity with FLAG_ACTIVITY_CLEAR_TOP flag
-                    val intent = Intent(applicationContext, UpdateDocumentManagementActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-                    }
-                    startActivity(intent)
-                    finish()
-                }
-            }
-            resultLauncher.launch("")
-        } else {
-            // Permission is not granted, request permission
-            requestPermissionLauncher.launch(
-                Manifest.permission.READ_EXTERNAL_STORAGE
-            )
-        }
-    }
-
-
     private fun takeImage() {
         lifecycleScope.launchWhenStarted {
             getTmpFileUri().let { uri ->
                 latestTmpUri = uri
                 takeImageResult.launch(uri)
-            }
-        }
-    }
-
-    private fun loadProfile(url: String) {
-        Glide.with(this).load(url).into(binding.ivResultSelfie)
-        Log.d("AGRI", "$url")
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == ChangeDocumentActivity.REQUEST_IMAGE) {
-            if (resultCode == RESULT_OK) {
-                val uri = data!!.getParcelableExtra<Uri>("path")
-                try {
-                    // You can update this bitmap to your server
-                    val bitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, uri)
-                    Log.d("AGRI", "onActivityResult: $bitmap")
-                    // loading profile image from local cache
-                    loadProfile(uri.toString())
-                    binding.ivResultSelfie.visibility = View.VISIBLE
-                } catch (e: IOException) {
-                    e.printStackTrace()
-                }
             }
         }
     }
@@ -362,23 +201,38 @@ class UploadDocumentManagementActivity : AppCompatActivity() {
         )
     }
 
+    // ========== UPLOAD LOGIC ==========
+    private fun createTempFiles(bitmap: Bitmap): File? {
+        val file = File(
+            this.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+                .toString() + "_" + "photoDcument.jpeg"
+        )
+        val bos = ByteArrayOutputStream()
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 20, bos)
+        val bitmapdata = bos.toByteArray()
+
+        try {
+            val fos = FileOutputStream(file)
+            fos.write(bitmapdata)
+            fos.flush()
+            fos.close()
+        } catch (e: IOException) {
+            e.printStackTrace()
+        }
+        return file
+    }
+
     private fun showLoading(loadingText: String) {
         loadingDialog = CommonUtils.showLoadingDialog(this, loadingText)
 
-        //bitmap
         val bitmap: Bitmap = (binding.ivResultSelfie.drawable as BitmapDrawable).bitmap
         val file = createTempFiles(bitmap)
         val reqFile = file?.asRequestBody("image/*".toMediaTypeOrNull())
         val image: MultipartBody.Part =
             MultipartBody.Part.createFormData("file", file?.name, reqFile!!)
 
-        // load api
-        if (typeDocument == "VAKSIN") {
-            homeManagementViewModel.putUploadDocumentManagement(employeeId, image, typeDocument)
-            Log.d("IMAGE", "$image")
-        } else {
-            homeManagementViewModel.putUploadDocumentManagement(employeeId, image, typeDocument)
-        }
+        homeManagementViewModel.putUploadDocumentManagement(employeeId, image, typeDocument)
+        Log.d("IMAGE", "$image")
     }
 
     private fun hideLoading() {
@@ -387,8 +241,6 @@ class UploadDocumentManagementActivity : AppCompatActivity() {
 
     override fun onBackPressed() {
         super.onBackPressed()
-//        val i = Intent(this, AttendanceLowGeoLocationOSM::class.java)
-//        startActivity(i)
         finish()
     }
 }

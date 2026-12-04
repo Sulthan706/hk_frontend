@@ -6,14 +6,10 @@ import android.text.TextWatcher
 import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.hkapps.hygienekleen.R
 import com.hkapps.hygienekleen.databinding.ActivityCreateUsedMractivityBinding
 import com.hkapps.hygienekleen.databinding.BottomsheetChooseFilterBinding
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ItemMRData
@@ -40,6 +36,8 @@ class CreateUsedMRActivity : AppCompatActivity() {
 
     private var idItemReq = 0
 
+    private var idLocation = 0
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,6 +55,7 @@ class CreateUsedMRActivity : AppCompatActivity() {
             }
             onBackPressedDispatcher.addCallback(onBackPressedCallback)
         }
+        binding.tvUser.setText(CarefastOperationPref.loadString(CarefastOperationPrefConst.USER_NAME,""))
         binding.tvItem.setOnClickListener {
             bottomSheetPosition { namaItem, unitCode, idItem,quantity  ->
                 binding.tvItem.setText(namaItem)
@@ -65,8 +64,14 @@ class CreateUsedMRActivity : AppCompatActivity() {
                 idItemReq = idItem
             }
         }
+        binding.tvLocation.setOnClickListener {
+            bottomSheetLocation { name, id,  ->
+                binding.tvLocation.setText(name)
+                idLocation = id
+            }
+        }
         binding.btnSubmitCreateScheduleManagement.setOnClickListener {
-            homeViewModel.createUsed(projectCode,idItemReq,binding.tvType.text.toString().toInt(),binding.tvUnit.text.toString(),userId)
+            homeViewModel.createUsed(projectCode,idItemReq,binding.tvType.text.toString().toInt(),binding.tvUnit.text.toString(),userId,idLocation)
             homeViewModel.createUsed.observe(this) {
                 if(it.code == 200){
                     Toast.makeText(this, "Success insert", Toast.LENGTH_SHORT).show()
@@ -151,6 +156,75 @@ class CreateUsedMRActivity : AppCompatActivity() {
             }
             show()
         }
+    }
 
+    private fun bottomSheetLocation(onItemSelected: (String,Int) -> Unit){
+        val bottomSheet = BottomSheetDialog(this)
+        val view = BottomsheetChooseFilterBinding.inflate(layoutInflater)
+
+        bottomSheet.apply {
+            view.apply {
+                setContentView(view.root)
+                tittle.text = "Choose Location"
+                textInputLayout.visibility = View.VISIBLE
+                add.visibility = View.GONE
+                menuProject.visibility = View.GONE
+
+                var jobNamer = ""
+                var idItems = 0
+                val adapterChooser = ChooserMRAdapter(mutableListOf(),"",object : ChooserMRAdapter.OnItemRequestMRClickListener{
+
+                    override fun onItemRequestMRClick(
+                        idItem: Int,
+                        namaItem: String,
+                        unitCode: String,
+                        quantity : Int,
+                    ) {
+                        idItems = idItem
+                        jobNamer = namaItem
+                        btnSave.isEnabled = true
+                    }
+                })
+
+                homeViewModel.getDataLocation(projectCode,"")
+                homeViewModel.locationModel.observe(this@CreateUsedMRActivity){
+                    if (it.code == 200) {
+                        val datas = mutableListOf<ItemMRData>()
+                        it.data.map {
+                            datas.add(ItemMRData(it.idLokasi,it.namaLokasi,it.namaLokasi,"",0))
+                        }
+                        adapterChooser.updateData(datas)
+                    } else {
+                        Toast.makeText(
+                            this@CreateUsedMRActivity,
+                            "Cannot get list position",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+
+                btnSave.setOnClickListener {
+                    onItemSelected(jobNamer,idItems)
+                    dismiss()
+                }
+
+                etSearch.addTextChangedListener(object : TextWatcher {
+                    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                        val query = s.toString().trim()
+                        homeViewModel.getDataLocation(projectCode,query)
+                    }
+
+                    override fun afterTextChanged(s: Editable?) {}
+                })
+
+                rvRequestMp.apply {
+                    adapter = adapterChooser
+                    layoutManager = LinearLayoutManager(this@CreateUsedMRActivity)
+                }
+            }
+            show()
+        }
     }
 }

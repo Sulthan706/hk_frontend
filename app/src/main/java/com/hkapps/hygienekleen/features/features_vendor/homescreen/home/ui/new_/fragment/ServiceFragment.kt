@@ -216,7 +216,7 @@ class ServiceFragment : Fragment() {
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-                binding.llTurnoverService.setBackgroundResource(R.drawable.rounded_disable_new)
+                binding.cardTurnover.setBackgroundResource(R.drawable.rounded_disable_new)
                 binding.llTurnoverService.setOnClickListener {
                     Toast.makeText(
                         context,
@@ -224,7 +224,7 @@ class ServiceFragment : Fragment() {
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-                binding.llTukerJadwalService.setBackgroundResource(R.drawable.rounded_disable_new)
+                binding.cardSwitchSchedule.setBackgroundResource(R.drawable.rounded_disable_new)
                 binding.llTukerJadwalService.setOnClickListener {
 //                            val i = Intent(context, ChangeScheduleTeamleadActivity::class.java)
 //                            startActivity(i)
@@ -303,7 +303,7 @@ class ServiceFragment : Fragment() {
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-                binding.llTurnoverService.setBackgroundResource(R.drawable.rounded_disable_new)
+                binding.cardTurnover.setBackgroundResource(R.drawable.rounded_disable_new)
                 binding.llTurnoverService.setOnClickListener {
                     Toast.makeText(
                         context,
@@ -311,7 +311,7 @@ class ServiceFragment : Fragment() {
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-                binding.llTukerJadwalService.setBackgroundResource(R.drawable.rounded_disable_new)
+                binding.cardSwitchSchedule.setBackgroundResource(R.drawable.rounded_disable_new)
                 binding.llTukerJadwalService.setOnClickListener {
                     Toast.makeText(
                         context,
@@ -389,7 +389,7 @@ class ServiceFragment : Fragment() {
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-                binding.llTurnoverService.setBackgroundResource(R.drawable.rounded_disable_new)
+                binding.cardTurnover.setBackgroundResource(R.drawable.rounded_disable_new)
                 binding.llTurnoverService.setOnClickListener {
                     Toast.makeText(
                         context,
@@ -397,7 +397,7 @@ class ServiceFragment : Fragment() {
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-                binding.llTukerJadwalService.setBackgroundResource(R.drawable.rounded_disable_new)
+                binding.cardSwitchSchedule.setBackgroundResource(R.drawable.rounded_disable_new)
                 binding.llTukerJadwalService.setOnClickListener {
                     Toast.makeText(
                         context,

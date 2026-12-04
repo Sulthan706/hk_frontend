@@ -1,16 +1,14 @@
 package com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.adapter
 
-import android.graphics.Color
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.PopupMenu
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.hkapps.hygienekleen.R
 import com.hkapps.hygienekleen.databinding.ListItemCreateMaterialRequestBinding
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ItemMRData
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ItemPengawasData
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.MaterialRequestSend
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.SatuanData
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.adapter.ChooseMRAdapter.ChooseMRViewHolder
@@ -21,7 +19,8 @@ class ChooseMRAdapter(
     private val isEditMode: Boolean = false,
     private val editItem: MaterialRequestSend? = null,
     private val existingSelections: List<MaterialRequestSend> = emptyList(),
-    private val onDataChanged: (List<MaterialRequestSend>) -> Unit
+    private val onDataChanged: (List<MaterialRequestSend>) -> Unit,
+    private val onDataShow: (List<ItemPengawasData>) -> Unit,
 ) : RecyclerView.Adapter<ChooseMRViewHolder>() {
 
     // List untuk menyimpan data yang akan dikirim ke API
@@ -232,6 +231,22 @@ class ChooseMRAdapter(
 
     private fun notifyDataChanged() {
         onDataChanged(materialRequestList.toList())
+        val itemPengawasList = materialRequestList.mapNotNull { request ->
+            val item = data.find { it.idItem == request.idItem }
+            val unit = dataUnit.find { it.idSatuan == request.idSatuan }
+
+            if (item != null && unit != null) {
+                ItemPengawasData(
+                    idMaterialRequest = request.idItem,
+                    namaItem = item.namaItem,
+                    namaSatuan = unit.namaSatuan,
+                    quantity = request.qtyRequest,
+                    susulan = 0
+                )
+            } else null
+        }
+
+        onDataShow(itemPengawasList)
     }
 
     // Function untuk mendapatkan data yang valid (checked dan quantity > 0)

@@ -15,6 +15,8 @@ import android.text.Html
 import android.util.Log
 import android.view.View
 import android.view.Window
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -43,6 +45,7 @@ import com.hkapps.hygienekleen.pref.CarefastOperationPref
 import com.hkapps.hygienekleen.pref.CarefastOperationPrefConst
 import com.hkapps.hygienekleen.utils.CommonUtils
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.hkapps.hygienekleen.features.features_vendor.service.complaint_internal.viewmodel.VendorComplaintInternalViewModel
 import com.hkapps.hygienekleen.utils.setupEdgeToEdge
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
@@ -80,8 +83,16 @@ class FormWeeklyProgressActivity : AppCompatActivity() {
     private var CAMERA_PERMISSION_REQUEST_CODE = 100
     private var latestTmpUri: Uri? = null
 
+    private var locationName = ""
+
+    private var locationId = ""
+
     private val weeklyProgressViewModel by lazy {
         ViewModelProviders.of(this)[WeeklyProgressViewModel::class.java]
+    }
+
+    private val viewModel : VendorComplaintInternalViewModel by lazy {
+        ViewModelProviders.of(this).get(VendorComplaintInternalViewModel::class.java)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -151,6 +162,9 @@ class FormWeeklyProgressActivity : AppCompatActivity() {
             imageResultWorkAfter.setOnClickListener {
                 zoomImage(capturedImageUrisAfter,capturedImageUrisAfter,false)
             }
+
+
+            viewModel.getAreaComplaint(projectCode)
         }
     }
 
@@ -377,6 +391,7 @@ class FormWeeklyProgressActivity : AppCompatActivity() {
         binding.apply {
             btnCreate.setOnClickListener {
                 binding.btnCreate.isEnabled = false
+//                val location = locationId
                 val location = etLocation.text.toString().trim()
                 val material = etMaterial.text.toString().trim()
                 val chemical = etChemical.text.toString().trim()
@@ -483,6 +498,38 @@ class FormWeeklyProgressActivity : AppCompatActivity() {
     }
 
     private fun observeResult(){
+        viewModel.complaintAreaResponseModel.observe(this){
+            val data = ArrayList<String>()
+            val length = it.data.size
+            for (i in 0 until length) {
+                data.add(it.data[i].locationName)
+            }
+
+            val adapter: ArrayAdapter<String> = ArrayAdapter<String>(
+                this, android.R.layout.simple_spinner_item,
+                data
+            )
+
+            adapter.setDropDownViewResource(android.R.layout.simple_dropdown_item_1line)
+//            binding.etLocation.adapter = adapter
+//
+//            binding.etLocation.onItemSelectedListener = object :
+//                AdapterView.OnItemSelectedListener {
+//                override fun onItemSelected(
+//                    parentView: AdapterView<*>,
+//                    selectedItemView: View?,
+//                    position: Int,
+//                    id: Long
+//                ) {
+//                    locationName = it.data[position].locationName
+//                    locationId = it.data[position].locationId.toString()
+//                }
+//
+//                override fun onNothingSelected(parent: AdapterView<*>?) {
+//
+//                }
+//            }
+        }
         weeklyProgressViewModel.createWeeklyProgressResponse.observe(this){
             if(it.code == 200 || it.code == 201){
                 val dateFormat = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale("id", "ID"))

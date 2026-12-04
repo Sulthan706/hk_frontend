@@ -47,7 +47,10 @@ import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ItemMRDataResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ListHistoryStockResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ListHistoryUsedResponse
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ListItemPengawasResponse
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.LocationResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.MRDashboardResponse
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.RequestItemArrive
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.SatuanResponse
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -106,8 +109,16 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val getMRStock = MutableLiveData<ListHistoryStockResponse>()
     val getListUsed = MutableLiveData<ListHistoryUsedResponse>()
     val createUsed = MutableLiveData<CreateMRResponse>()
+    val listItemPengawas = MutableLiveData<ListItemPengawasResponse>()
+    val listItemApproveOA = MutableLiveData<ListItemPengawasResponse>()
+
+    val listItemApproveOPS = MutableLiveData<ListItemPengawasResponse>()
+
+    val listItemOutStanding = MutableLiveData<ListItemPengawasResponse>()
 
     val complaintValidateModel = MutableLiveData<ComplaintValidateResponse>()
+
+    val locationModel = MutableLiveData<LocationResponse>()
 
     private val compositeDisposable = CompositeDisposable()
     private val isConnectionTimeout = MutableLiveData<Boolean>()
@@ -1706,10 +1717,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun createUsed(
-        idProject: String,idItem : Int,quantity : Int,unit : String,userId : Int
+        idProject: String,idItem : Int,quantity : Int,unit : String,userId : Int,locationId : Int
     ){
         compositeDisposable.add(
-            repository.createMRUsed(idProject,idItem,quantity,unit,userId)
+            repository.createMRUsed(idProject,idItem,quantity,unit,userId,locationId)
                 .subscribeOn(Schedulers.newThread())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeWith(object : DisposableSingleObserver<CreateMRResponse>(){
@@ -1733,6 +1744,286 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                                     CreateMRResponse::class.java
                                 )
                                 createUsed.value = error
+                            }
+                            isLoading?.value = false
+                        } else {
+                            isLoading?.value = true
+                        }
+                    }
+
+                })
+        )
+    }
+
+    fun getListItemPengawas(
+        projectCode : String,
+        month : Int,
+        year : Int,
+    ){
+        compositeDisposable.add(
+            repository.getItemPengawas(projectCode, month, year)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeWith(object : DisposableSingleObserver<ListItemPengawasResponse>(){
+                    override fun onSuccess(t: ListItemPengawasResponse) {
+                        listItemPengawas.value = t
+                    }
+
+                    override fun onError(e: Throwable) {
+                        if (e is HttpException) {
+                            if (e.response()!!.code() == 403 || e.response()!!.code() == 401) {
+                                Toast.makeText(
+                                    context,
+                                    "UNAUTHORIZED.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val errorBody = e.response()?.errorBody()
+                                val gson = Gson()
+                                val error = gson.fromJson(
+                                    errorBody?.string(),
+                                    ListItemPengawasResponse::class.java
+                                )
+                                listItemPengawas.value = error
+                            }
+                            isLoading?.value = false
+                        } else {
+                            isLoading?.value = true
+                        }
+                    }
+
+                })
+        )
+    }
+
+    fun getListItemApproveOA(
+        projectCode : String,
+        month : Int,
+        year : Int,
+    ){
+        compositeDisposable.add(
+            repository.getListItemOAApprove(projectCode, month, year)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeWith(object : DisposableSingleObserver<ListItemPengawasResponse>(){
+                    override fun onSuccess(t: ListItemPengawasResponse) {
+                        listItemApproveOA.value = t
+                    }
+
+                    override fun onError(e: Throwable) {
+                        if (e is HttpException) {
+                            if (e.response()!!.code() == 403 || e.response()!!.code() == 401) {
+                                Toast.makeText(
+                                    context,
+                                    "UNAUTHORIZED.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val errorBody = e.response()?.errorBody()
+                                val gson = Gson()
+                                val error = gson.fromJson(
+                                    errorBody?.string(),
+                                    ListItemPengawasResponse::class.java
+                                )
+                                listItemApproveOA.value = error
+                            }
+                            isLoading?.value = false
+                        } else {
+                            isLoading?.value = true
+                        }
+                    }
+
+                })
+        )
+    }
+
+    fun getListItemOutStanding(
+        projectCode : String,
+    ){
+        compositeDisposable.add(
+            repository.getListItemOutStanding(projectCode)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeWith(object : DisposableSingleObserver<ListItemPengawasResponse>(){
+                    override fun onSuccess(t: ListItemPengawasResponse) {
+                        listItemOutStanding.value = t
+                    }
+
+                    override fun onError(e: Throwable) {
+                        if (e is HttpException) {
+                            if (e.response()!!.code() == 403 || e.response()!!.code() == 401) {
+                                Toast.makeText(
+                                    context,
+                                    "UNAUTHORIZED.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val errorBody = e.response()?.errorBody()
+                                val gson = Gson()
+                                val error = gson.fromJson(
+                                    errorBody?.string(),
+                                    ListItemPengawasResponse::class.java
+                                )
+                                listItemOutStanding.value = error
+                            }
+                            isLoading?.value = false
+                        } else {
+                            isLoading?.value = true
+                        }
+                    }
+
+                })
+        )
+    }
+
+    fun approveItemArrive(
+        requestItemArrive: List<RequestItemArrive>
+    ){
+        compositeDisposable.add(
+            repository.approveItemArrive(requestItemArrive)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeWith(object : DisposableSingleObserver<CreateMRResponse>(){
+                    override fun onSuccess(t: CreateMRResponse) {
+                        createMRResponse.value = t
+                    }
+
+                    override fun onError(e: Throwable) {
+                        if (e is HttpException) {
+                            if (e.response()!!.code() == 403 || e.response()!!.code() == 401) {
+                                Toast.makeText(
+                                    context,
+                                    "UNAUTHORIZED.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val errorBody = e.response()?.errorBody()
+                                val gson = Gson()
+                                val error = gson.fromJson(
+                                    errorBody?.string(),
+                                    CreateMRResponse::class.java
+                                )
+                                createMRResponse.value = error
+                            }
+                            isLoading?.value = false
+                        } else {
+                            isLoading?.value = true
+                        }
+                    }
+
+                })
+        )
+    }
+
+    fun getListItemApproveOps(
+        projectCode : String,
+        month : Int,
+        year : Int,
+    ){
+        compositeDisposable.add(
+            repository.getListItemOpsApprove(projectCode, month, year)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeWith(object : DisposableSingleObserver<ListItemPengawasResponse>(){
+                    override fun onSuccess(t: ListItemPengawasResponse) {
+                        listItemApproveOPS.value = t
+                    }
+
+                    override fun onError(e: Throwable) {
+                        if (e is HttpException) {
+                            if (e.response()!!.code() == 403 || e.response()!!.code() == 401) {
+                                Toast.makeText(
+                                    context,
+                                    "UNAUTHORIZED.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val errorBody = e.response()?.errorBody()
+                                val gson = Gson()
+                                val error = gson.fromJson(
+                                    errorBody?.string(),
+                                    ListItemPengawasResponse::class.java
+                                )
+                                listItemApproveOPS.value = error
+                            }
+                            isLoading?.value = false
+                        } else {
+                            isLoading?.value = true
+                        }
+                    }
+
+                })
+        )
+    }
+
+    fun approveItemArriveOps(
+        requestItemArrive: List<RequestItemArrive>
+    ){
+        compositeDisposable.add(
+            repository.approveItemArriveOps(requestItemArrive)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeWith(object : DisposableSingleObserver<CreateMRResponse>(){
+                    override fun onSuccess(t: CreateMRResponse) {
+                        createMRResponse.value = t
+                    }
+
+                    override fun onError(e: Throwable) {
+                        if (e is HttpException) {
+                            if (e.response()!!.code() == 403 || e.response()!!.code() == 401) {
+                                Toast.makeText(
+                                    context,
+                                    "UNAUTHORIZED.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val errorBody = e.response()?.errorBody()
+                                val gson = Gson()
+                                val error = gson.fromJson(
+                                    errorBody?.string(),
+                                    CreateMRResponse::class.java
+                                )
+                                createMRResponse.value = error
+                            }
+                            isLoading?.value = false
+                        } else {
+                            isLoading?.value = true
+                        }
+                    }
+
+                })
+        )
+    }
+
+
+    fun getDataLocation(
+        idProject : String,filter : String
+    ){
+        compositeDisposable.add(
+            repository.getListLocationMRUsed(idProject,filter)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeWith(object : DisposableSingleObserver<LocationResponse>(){
+                    override fun onSuccess(t: LocationResponse) {
+                        locationModel.value = t
+                    }
+
+                    override fun onError(e: Throwable) {
+                        if (e is HttpException) {
+                            if (e.response()!!.code() == 403 || e.response()!!.code() == 401) {
+                                Toast.makeText(
+                                    context,
+                                    "UNAUTHORIZED.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val errorBody = e.response()?.errorBody()
+                                val gson = Gson()
+                                val error = gson.fromJson(
+                                    errorBody?.string(),
+                                    LocationResponse::class.java
+                                )
+                                locationModel.value = error
                             }
                             isLoading?.value = false
                         } else {

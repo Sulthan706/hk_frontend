@@ -132,16 +132,15 @@ class CreateComplaintInternalVendorActivity : AppCompatActivity() {
         }
 
         binding.appbarCreateComplaintInternal.ivAppbarBack.setOnClickListener {
-            startActivity(Intent(this, ListComplaintInternalVendorActivity::class.java))
+            finish()
         }
 
         viewModel.postObs().observe(this){
             when (it.code) {
                 200 -> {
                     hideLoading()
-                    val a = Intent(this, ListComplaintInternalVendorActivity::class.java)
-                    startActivity(a)
-                    finish();
+                    setResult(RESULT_OK)
+                    finish()
                     Toast.makeText(this, "Berhasil mengirim HK Talk.", Toast.LENGTH_SHORT).show()
                 }
                 else -> {

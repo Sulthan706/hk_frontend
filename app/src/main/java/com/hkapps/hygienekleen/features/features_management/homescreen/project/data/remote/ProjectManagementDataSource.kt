@@ -1,5 +1,7 @@
 package com.hkapps.hygienekleen.features.features_management.homescreen.project.data.remote
 
+import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.beritaacara.ApproveBaResponse
+import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.beritaacara.BeritaAcaraResponse
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.listClient.ListClientProjectMgmntResponse
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.listbranch.ListAllBranchResponseModel
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.listproject.ListProjectResponseModel
@@ -49,5 +51,10 @@ interface ProjectManagementDataSource {
     fun getListClientProject(
         projectCode: String
     ): Single<ListClientProjectMgmntResponse>
+
+    fun getBA(project : String) : Single<BeritaAcaraResponse>
+
+    fun approveBA(employeeId : Int, idEmployeeDetailProject : Int,
+    ): Single<ApproveBaResponse>
 
 }

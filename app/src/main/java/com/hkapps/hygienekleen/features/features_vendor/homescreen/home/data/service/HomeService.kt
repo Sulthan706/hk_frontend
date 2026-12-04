@@ -35,7 +35,10 @@ import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ItemMrResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ListHistoryStockResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ListHistoryUsedResponse
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ListItemPengawasResponse
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.LocationResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.MRDashboardResponse
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.RequestItemArrive
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.SatuanResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.profile.LastUpdateProfileResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.reportAttendance.ReportAttendanceResponse
@@ -342,6 +345,49 @@ interface HomeService {
         @Query("quantity") quantity: Int,
         @Query("satuan") satuan: String,
         @Query("employeeId") userId: Int,
+        @Query("idLokasi") idLokasi: Int,
+    ): Single<CreateMRResponse>
+
+    @GET("api/v1/materialrequest/listitempengawas")
+    fun getItemPengawas(
+        @Query("idProject") projectCode: String,
+        @Query("month") month: Int,
+        @Query("year") year: Int,
+    ): Single<ListItemPengawasResponse>
+
+    @GET("api/v1/materialrequest/listitemoaapprove")
+    fun getListItemOAApprove(
+        @Query("idProject") projectCode: String,
+        @Query("month") month: Int,
+        @Query("year") year: Int,
+    ): Single<ListItemPengawasResponse>
+
+    @GET("api/v1/materialrequest/listarea")
+    fun getListLocationMRUsed(
+        @Query("idProject") projectCode: String,
+        @Query("filter") filter: String,
+    ): Single<LocationResponse>
+
+    @GET("api/v1/materialrequest/listoutstanding")
+    fun getListItemOutStanding(
+        @Query("idProject") projectCode: String,
+    ): Single<ListItemPengawasResponse>
+
+    @POST("api/v1/materialrequest/post/approvebarangdatang")
+    fun approveItemArrive(
+        @Body list :  List<RequestItemArrive>
+    ): Single<CreateMRResponse>
+
+    @GET("api/v1/materialrequest/listitemopsapprove")
+    fun getListItemopsApprove(
+        @Query("idProject") projectCode: String,
+        @Query("month") month: Int,
+        @Query("year") year: Int,
+    ): Single<ListItemPengawasResponse>
+
+    @POST("api/v1/materialrequest/post/approveoperational")
+    fun approveItemArriveOPS(
+        @Body list :  List<RequestItemArrive>
     ): Single<CreateMRResponse>
 
 }

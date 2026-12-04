@@ -79,7 +79,8 @@ import java.util.concurrent.TimeUnit
 
 object AppRetrofit {
 //    private const val BASE_URL = "http://54.251.83.205:3000"
-    private const val BASE_URL = "http://43.157.201.56:2990"
+    private const val BASE_URL = "http://149.129.243.90:2990"
+//    private const val BASE_URL = "http://43.157.201.56:2990"
 //    private const val BASE_URL = "http://13.215.81.247:3001"
 
     private val retrofitClient: Retrofit.Builder by lazy {

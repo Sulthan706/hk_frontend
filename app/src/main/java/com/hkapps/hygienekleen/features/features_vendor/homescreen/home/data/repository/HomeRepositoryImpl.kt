@@ -36,7 +36,10 @@ import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ItemMrResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ListHistoryStockResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ListHistoryUsedResponse
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.ListItemPengawasResponse
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.LocationResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.MRDashboardResponse
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.RequestItemArrive
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.SatuanResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.profile.LastUpdateProfileResponse
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.reportAttendance.ReportAttendanceResponse
@@ -329,9 +332,53 @@ class HomeRepositoryImpl @Inject constructor(private val remoteDataSource: HomeR
         idItem: Int,
         quantity: Int,
         unit: String,
-        userId: Int
+        userId: Int,
+        locationId : Int
     ): Single<CreateMRResponse> {
-        return remoteDataSource.createMRUsed(idProject, idItem, quantity, unit, userId)
+        return remoteDataSource.createMRUsed(idProject, idItem, quantity, unit, userId,locationId)
+    }
+
+    override fun getItemPengawas(
+        projectCode: String,
+        month: Int,
+        year: Int
+    ): Single<ListItemPengawasResponse> {
+        return remoteDataSource.getItemPengawas(projectCode,month,year)
+    }
+
+    override fun getListItemOAApprove(
+        projectCode: String,
+        month: Int,
+        year: Int
+    ): Single<ListItemPengawasResponse> {
+        return remoteDataSource.getListItemOAApprove(projectCode,month,year)
+    }
+
+    override fun getListItemOutStanding(projectCode: String): Single<ListItemPengawasResponse> {
+        return remoteDataSource.getListItemOutStanding(projectCode)
+    }
+
+    override fun approveItemArrive(requestItemArrive: List<RequestItemArrive>): Single<CreateMRResponse> {
+        return remoteDataSource.approveItemArrive(requestItemArrive)
+    }
+
+    override fun getListLocationMRUsed(
+        projectCode: String,
+        filter: String
+    ): Single<LocationResponse> {
+        return remoteDataSource.getListLocationMRUsed(projectCode, filter)
+    }
+
+    override fun getListItemOpsApprove(
+        projectCode: String,
+        month: Int,
+        year: Int
+    ): Single<ListItemPengawasResponse> {
+        return remoteDataSource.getListItemOpsApprove(projectCode,month,year)
+    }
+
+    override fun approveItemArriveOps(requestItemArrive: List<RequestItemArrive>): Single<CreateMRResponse> {
+        return remoteDataSource.approveItemArriveOps(requestItemArrive)
     }
 
 }

@@ -656,79 +656,80 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-<!--        <androidx.constraintlayout.widget.ConstraintLayout-->
-<!--            android:id="@+id/cl_clientProfileProjectMgmnt"-->
-<!--            android:layout_width="0dp"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginStart="@dimen/_4sdp"-->
-<!--            android:layout_marginEnd="@dimen/_8sdp"-->
-<!--            android:layout_marginVertical="@dimen/_6sdp"-->
-<!--            android:padding="@dimen/_4sdp"-->
-<!--            android:background="@drawable/bg_white_card"-->
-<!--            android:elevation="@dimen/_4sdp"-->
-<!--            app:layout_constraintTop_toBottomOf="@id/cl_absentProfileProjectMgmnt"-->
-<!--            app:layout_constraintEnd_toStartOf="@id/rlCftalkProfileProjectMgmnt"-->
-<!--            app:layout_constraintStart_toStartOf="parent"-->
-<!--            >-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_BAProfileProjectMgmnt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_4sdp"
+            android:layout_marginVertical="@dimen/_6sdp"
+            android:padding="@dimen/_4sdp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="@dimen/_4sdp"
+            app:layout_constraintTop_toBottomOf="@id/cl_absentProfileProjectMgmnt"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/rlCftalkProfileProjectMgmnt" >
 
-<!--            <RelativeLayout-->
-<!--                android:id="@+id/rl_clientProfileProjectMgmnt"-->
-<!--                android:layout_width="@dimen/_32sdp"-->
-<!--                android:layout_height="@dimen/_33sdp"-->
-<!--                android:background="@drawable/bg_disable"-->
-<!--                android:padding="@dimen/_4sdp"-->
-<!--                app:layout_constraintTop_toTopOf="parent"-->
-<!--                app:layout_constraintStart_toStartOf="parent"-->
-<!--                app:layout_constraintBottom_toBottomOf="parent"-->
-<!--                app:layout_constraintStart_toEndOf="@id/ll_clientProfileProjectMgmnt">-->
+            <RelativeLayout
+                android:id="@+id/rl_BAProfileProjectMgmnt"
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_33sdp"
+                android:background="@drawable/bg_disable"
+                android:padding="@dimen/_4sdp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/ll_BAProfileProjectMgmnt">
 
-<!--                <ImageView-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="match_parent"-->
-<!--                    android:src="@drawable/immigration" />-->
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/immigration" />
 
-<!--            </RelativeLayout>-->
+            </RelativeLayout>
 
-<!--            <LinearLayout-->
-<!--                android:id="@+id/ll_clientProfileProjectMgmnt"-->
-<!--                android:layout_width="0dp"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:orientation="vertical"-->
-<!--                android:layout_marginHorizontal="@dimen/_4sdp"-->
-<!--                app:layout_constraintTop_toTopOf="parent"-->
-<!--                app:layout_constraintBottom_toBottomOf="parent"-->
-<!--                app:layout_constraintStart_toEndOf="@+id/rl_clientProfileProjectMgmnt"-->
-<!--                app:layout_constraintEnd_toStartOf="@id/iv_clientProfileProjectMgmnt">-->
+            <LinearLayout
+                android:id="@+id/ll_BAProfileProjectMgmnt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginHorizontal="@dimen/_4sdp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/rl_BAProfileProjectMgmnt"
+                app:layout_constraintEnd_toStartOf="@id/iv_BAProfileProjectMgmnt">
 
-<!--                <TextView-->
-<!--                    android:id="@+id/tv_countClientProfileProjectMgmnt"-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:text="0"-->
-<!--                    android:textColor="@color/neutral100"-->
-<!--                    android:textSize="@dimen/_14ssp"-->
-<!--                    android:fontFamily="@font/poppinssemibold"/>-->
+                <TextView
+                    android:id="@+id/tv_totalBAProfileProjectMgmnt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="0%"
+                    android:textColor="@color/neutral100"
+                    android:textSize="@dimen/_14ssp"
+                    android:fontFamily="@font/poppinssemibold"/>
 
-<!--                <TextView-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:text="Client"-->
-<!--                    android:textColor="@color/grayTxt"-->
-<!--                    android:textSize="@dimen/_8ssp"-->
-<!--                    android:fontFamily="@font/poppinsmedium"/>-->
+                <TextView
+                    android:id="@+id/tv_BAProfileProjectMgmnt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Berita Acara"
+                    android:textColor="@color/grayTxt"
+                    android:textSize="@dimen/_8ssp"
+                    android:fontFamily="@font/poppinsmedium"/>
 
-<!--            </LinearLayout>-->
+            </LinearLayout>
 
-<!--            <ImageView-->
-<!--                android:id="@+id/iv_clientProfileProjectMgmnt"-->
-<!--                android:layout_width="@dimen/_16sdp"-->
-<!--                android:layout_height="@dimen/_16sdp"-->
-<!--                android:src="@drawable/ic_chevron_right_secondary_color"-->
-<!--                app:layout_constraintTop_toTopOf="parent"-->
-<!--                app:layout_constraintEnd_toEndOf="parent"-->
-<!--                app:layout_constraintStart_toEndOf="@id/ll_clientProfileProjectMgmnt"/>-->
+            <ImageView
+                android:id="@+id/iv_BAProfileProjectMgmnt"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:src="@drawable/ic_chevron_right_secondary_color"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/ll_BAProfileProjectMgmnt"/>
 
-<!--        </androidx.constraintlayout.widget.ConstraintLayout>-->
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/clPeriodicManagement"

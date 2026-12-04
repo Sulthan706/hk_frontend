@@ -12,6 +12,8 @@ import com.hkapps.hygienekleen.features.features_management.homescreen.project.m
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.profileProject.complaintProject.ComplaintProjectManagementResponse
 import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.profileProject.detailProject.DetailProjectManagementResponse
 import com.google.gson.Gson
+import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.beritaacara.ApproveBaResponse
+import com.hkapps.hygienekleen.features.features_management.homescreen.project.model.beritaacara.BeritaAcaraResponse
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.observers.DisposableSingleObserver
@@ -38,6 +40,10 @@ class ProjectManagementViewModel : ViewModel() {
     val listClientProjectModel = MutableLiveData<ListClientProjectMgmntResponse>()
     //cftalk
     val complaintInternalModel = MutableLiveData<ComplaintProjectManagementResponse>()
+
+    val approveBA = MutableLiveData<ApproveBaResponse>()
+
+    val BAModel = MutableLiveData<BeritaAcaraResponse>()
 
     @Inject
     lateinit var repository: ProjectManagementRepository
@@ -362,6 +368,80 @@ class ProjectManagementViewModel : ViewModel() {
                                     ListClientProjectMgmntResponse::class.java
                                 )
                                 listClientProjectModel.value = error
+                                isLoading?.value = false
+                            }
+                            is SocketException, is UnknownHostException, is SocketTimeoutException -> {
+                                isConnectionTimeout.postValue(true)
+                                isLoading?.value = false
+                            }
+                            else -> isLoading?.value = true
+                        }
+                    }
+
+                })
+        )
+    }
+
+    fun approveBa(employeeId : Int,idDetailProject : Int) {
+        compositeDisposable.add(
+            repository.approveBA(employeeId,idDetailProject)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeWith(object : DisposableSingleObserver<ApproveBaResponse>() {
+                    override fun onSuccess(t: ApproveBaResponse) {
+                        if (t.code == 200) {
+                            approveBA.value = t
+                        }
+                        isLoading?.value = false
+                    }
+
+                    override fun onError(e: Throwable) {
+                        when(e){
+                            is HttpException -> {
+                                val errorBody = (e as HttpException).response()?.errorBody()
+                                val gson = Gson()
+                                val error = gson.fromJson(
+                                    errorBody?.string(),
+                                    ApproveBaResponse::class.java
+                                )
+                                approveBA.value = error
+                                isLoading?.value = false
+                            }
+                            is SocketException, is UnknownHostException, is SocketTimeoutException -> {
+                                isConnectionTimeout.postValue(true)
+                                isLoading?.value = false
+                            }
+                            else -> isLoading?.value = true
+                        }
+                    }
+
+                })
+        )
+    }
+
+    fun getBA(projectCode: String) {
+        compositeDisposable.add(
+            repository.getBA(projectCode)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeWith(object : DisposableSingleObserver<BeritaAcaraResponse>() {
+                    override fun onSuccess(t: BeritaAcaraResponse) {
+                        if (t.code == 200) {
+                            BAModel.value = t
+                        }
+                        isLoading?.value = false
+                    }
+
+                    override fun onError(e: Throwable) {
+                        when(e){
+                            is HttpException -> {
+                                val errorBody = (e as HttpException).response()?.errorBody()
+                                val gson = Gson()
+                                val error = gson.fromJson(
+                                    errorBody?.string(),
+                                    BeritaAcaraResponse::class.java
+                                )
+                                BAModel.value = error
                                 isLoading?.value = false
                             }
                             is SocketException, is UnknownHostException, is SocketTimeoutException -> {

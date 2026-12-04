@@ -85,6 +85,7 @@ import com.hkapps.hygienekleen.databinding.BottomSheetHomeMenuBinding
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.ApproveMRActivity
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.CreateMRActivity
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.DashboardMRActivity
+import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.DeliveryOrderActivity
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.mr.UsedMRActivity
 
 
@@ -1299,32 +1300,20 @@ class HomeVendorFragment : Fragment() {
                     dismiss()
                 }
 
-                if(jobLevel == "CHIEF SUPERVISOR"){
-                    linearTimku.setOnClickListener {
-                        CarefastOperationPref.saveString(
-                            CarefastOperationPrefConst.CLICK_FROM,
-                            "Service"
-                        )
+                linearTimku.setOnClickListener {
+                    if(jobLevel == "CHIEF SUPERVISOR"){
                         val i = Intent(context, CreateMRActivity::class.java)
                         startActivity(i)
-                    }
-                }else{
-//                    linearTimku.setOnClickListener {
-//                        Toast.makeText(requireContext(), "Fitur MR hanya untuk pengawas tertinggi", Toast.LENGTH_SHORT).show()
-//                    }
-                    linearTimku.setOnClickListener {
-                        CarefastOperationPref.saveString(
-                            CarefastOperationPrefConst.CLICK_FROM,
-                            "Service"
-                        )
+                    }else{
                         val i = Intent(context, CreateMRActivity::class.java)
                         startActivity(i)
                     }
                 }
 
+
                 linearCftalk.setOnClickListener {
                     val i =
-                        Intent(requireContext(), ApproveMRActivity::class.java).also {
+                        Intent(requireContext(), DeliveryOrderActivity::class.java).also {
                             it.putExtra("mr","mr")
                         }
                     startActivity(i)

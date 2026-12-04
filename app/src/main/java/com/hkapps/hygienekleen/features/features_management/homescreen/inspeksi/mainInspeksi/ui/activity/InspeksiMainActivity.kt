@@ -40,6 +40,7 @@ import com.hkapps.hygienekleen.features.features_management.homescreen.inspeksi.
 import com.hkapps.hygienekleen.pref.CarefastOperationPref
 import com.hkapps.hygienekleen.pref.CarefastOperationPrefConst
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.hkapps.hygienekleen.features.features_management.homescreen.inspeksi.weeklyprogress.ui.activity.ListWeeklyProgressActivity
 import com.hkapps.hygienekleen.utils.setupEdgeToEdge
 import java.text.SimpleDateFormat
 import java.util.*
@@ -100,22 +101,6 @@ class InspeksiMainActivity : AppCompatActivity(), ListChooseInspeksiAdapter.OnIt
         binding.linearClosing.setOnClickListener {
             startActivity(Intent(this,DailyClosingManagementActivity::class.java))
         }
-        if(cabangId == 1){
-            binding.linearWeeklyProgress.setOnClickListener {
-                startActivity(Intent(this,ProjectWeeklyProgressActivity::class.java))
-            }
-        }else{
-           binding.linearWeeklyProgress.setOnClickListener {
-               binding.tvInfoInspeksiMain.visibility = View.VISIBLE
-               binding.tvInfoInspeksiMain.text = "Daily progress belum tersedia di cabang Anda"
-               Handler(Looper.getMainLooper()).postDelayed({
-                   flag = 1
-                   binding.btnStartInspeksiMain.isEnabled = true
-                   binding.tvInfoInspeksiMain.visibility = View.INVISIBLE
-               }, 2000)
-           }
-        }
-
 
         // get current date
         val dates = Calendar.getInstance()
@@ -318,6 +303,14 @@ class InspeksiMainActivity : AppCompatActivity(), ListChooseInspeksiAdapter.OnIt
                     CarefastOperationPref.saveString(CarefastOperationPrefConst.PROJECT_NAME_LAST_VISIT, it.data.projectName)
                     CarefastOperationPref.saveString(CarefastOperationPrefConst.BRANCH_CODE_LAST_VISIT, it.data.branchCode)
                     CarefastOperationPref.saveString(CarefastOperationPrefConst.BRANCH_NAME_LAST_VISIT, it.data.branchName)
+                    binding.linearWeeklyProgress.setOnClickListener { v ->
+                        CarefastOperationPref.saveString(CarefastOperationPrefConst.PROJECT_CODE_WEEKLY, it.data.projectCode)
+                        CarefastOperationPref.saveString(CarefastOperationPrefConst.PROJECT_NAME_WEEKLY, it.data.projectName)
+                        CarefastOperationPref.saveString(CarefastOperationPrefConst.BRANCH_NAME_WEEKLY, it.data.branchCode)
+                        CarefastOperationPref.saveString(CarefastOperationPrefConst.BRANCH_CODE_WEEKLY, it.data.branchName)
+
+                        startActivity(Intent(this, ListWeeklyProgressActivity::class.java))
+                    }
                     CarefastOperationPref.saveString(CarefastOperationPrefConst.TIME_IN_LAST_VISIT, it.data.scanIn)
                     if (it.data.scanOut == null || it.data.scanOut == "null" || it.data.scanOut == "") {
                         CarefastOperationPref.saveString(CarefastOperationPrefConst.TIME_OUT_LAST_VISIT, "")

@@ -124,7 +124,11 @@ class UsedMRActivity : AppCompatActivity() {
             tabHistory.setTextColor(ContextCompat.getColor(this@UsedMRActivity, R.color.secondary_color))
             when (activeTab) {
                 TAB_USED -> {
-                    fabAdd.visibility = View.VISIBLE
+                    if(intent.getStringExtra("management") != null){
+                        fabAdd.visibility = View.GONE
+                    }else{
+                        fabAdd.visibility = View.VISIBLE
+                    }
                     fabAdd.setOnClickListener {
                         resultLauncher.launch(Intent(this@UsedMRActivity, CreateUsedMRActivity::class.java))
                     }

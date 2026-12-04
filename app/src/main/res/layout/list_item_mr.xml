@@ -63,6 +63,17 @@
         android:padding="8dp" />
 
     <TextView
+        android:id="@+id/tv_location"
+        android:layout_width="150dp"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:textColor="@color/black"
+        android:background="@drawable/table_content_cell_bg"
+        android:text=""
+        android:textSize="18sp"
+        android:padding="8dp" />
+
+    <TextView
         android:id="@+id/tv_used"
         android:layout_width="150dp"
         android:layout_height="match_parent"

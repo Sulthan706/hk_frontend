@@ -13,6 +13,10 @@ import com.hkapps.hygienekleen.R
 import com.hkapps.hygienekleen.databinding.ListAllManagementBinding
 import com.hkapps.hygienekleen.features.features_management.homescreen.operational.model.listoperationalbyprojectcode.Content
 import com.hkapps.hygienekleen.features.features_management.homescreen.operational.viewmodel.OperationalManagementViewModel
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 class ListOperationalProfileProjectAdapter(
     private var context: Context,
@@ -55,6 +59,52 @@ class ListOperationalProfileProjectAdapter(
         val img = response.employeePhotoProfile
         val url =
             context.getString(R.string.url) + "assets.admin_master/images/photo_profile/$img"
+
+        val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale("id", "ID"))
+
+        val todayDate = dateFormat.format(Date())
+        val yesterdayDate = Calendar.getInstance().apply {
+            add(Calendar.DAY_OF_MONTH, -1)
+        }.let { dateFormat.format(it.time) }
+
+
+        val yesterday = response.listDailyAttendance.any {
+            it.date == yesterdayDate &&
+                    (it.statusAttendance == "TIDAK_HADIR" ||
+                            it.statusAttendance == "BELUM_ABSEN" ||
+                            it.statusAttendance == "LUPA_ABSEN")
+        }
+
+        val today = response.listDailyAttendance.any {
+            it.date == todayDate &&
+                    (it.statusAttendance == "TIDAK_HADIR" ||
+                            it.statusAttendance == "BELUM_ABSEN" ||
+                            it.statusAttendance == "LUPA_ABSEN")
+        }
+
+
+        val yesterdayData = response.listDailyAttendance.find { it.date == yesterdayDate }
+        val todayData = response.listDailyAttendance.find { it.date == todayDate }
+
+        holder.binding.tvYesterdayStatus.text = yesterdayData?.statusAttendance ?: "Tidak ada data"
+        holder.binding.tvTodayStatus.text = todayData?.statusAttendance ?: "Tidak ada data"
+
+        if (yesterday) {
+            holder.binding.tvYesterdayStatus.setBackgroundResource(R.drawable.background_selected_red)
+        } else {
+            holder.binding.tvYesterdayStatus.setBackgroundResource(R.drawable.background_selected_green)
+        }
+
+        if (today) {
+            holder.binding.tvTodayStatus.setBackgroundResource(R.drawable.background_selected_red)
+        } else {
+            holder.binding.tvTodayStatus.setBackgroundResource(R.drawable.background_selected_green)
+        }
+
+        if(yesterday){
+            holder.binding.card.setBackgroundResource(R.drawable.background_selected_red)
+        }
+
 
         if (img == "null" || img == null || img == "") {
             val uri =

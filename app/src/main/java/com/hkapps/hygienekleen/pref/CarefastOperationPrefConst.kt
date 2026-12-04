@@ -7,8 +7,14 @@ object CarefastOperationPrefConst {
     const val LOGIN_STATUS = "login_status"
 
     const val USER_TOKEN = "user_token"
+
+    const val APP_VERSION_CODE = "app_version_code"
     const val USER_REFRESH_TOKEN = "user_refresh_token"
     const val USER_ID = "user_id"
+    const val IS_ADD_MR = "added_mr"
+    const val MONTH_MR = "month_mr"
+    const val YEAR_MR = "year_mr"
+    const val TYPE_MR = "type_mr"
     const val USER_NUC = "user_nuc"
     const val USER_NAME = "user_name"
     const val USER_SHIFT = "user_shift"

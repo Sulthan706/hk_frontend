@@ -20,10 +20,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.button.MaterialButton
 import com.hkapps.hygienekleen.R
 import com.hkapps.hygienekleen.databinding.ActivityDashboardMractivityBinding
-import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.model.mr.MRDashboardData
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.HomeVendorActivity
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.activity.MRActivity
-import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.adapter.MrAdapter
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.ui.new_.adapter.TableViewAdapter
 import com.hkapps.hygienekleen.features.features_vendor.homescreen.home.viewmodel.HomeViewModel
 import com.hkapps.hygienekleen.pref.CarefastOperationPref

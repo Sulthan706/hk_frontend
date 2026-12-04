@@ -13,921 +13,20 @@
         android:layout_height="wrap_content"
         android:paddingBottom="@dimen/_60sdp">
 
-        <LinearLayout
-            android:visibility="gone"
-            android:id="@+id/llLeaderMenuService"
+        <!-- ========== Title ========== -->
+        <TextView
+            android:id="@+id/textView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_20sdp"
-            android:layout_marginTop="@dimen/_18sdp"
-            android:background="@color/grayLine"
-            android:orientation="vertical"
-            app:layout_constraintTop_toBottomOf="@id/relativeLayout">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="5">
-
-
-                <LinearLayout
-                    android:id="@+id/ll_izinService"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/search_new" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/ll_lemburService"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/time_new" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/ll_my_team"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginRight="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/team_new" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/ll_schedule"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/schedule_new" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/ll_complaint_internal"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:visibility="gone"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/complain_internal_new" />
-
-                </LinearLayout>
-
-
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_2sdp"
-                android:orientation="horizontal"
-                android:weightSum="5">
-
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Izin"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_10ssp" />
-
-
-
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Lembur"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_10ssp" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Timku"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_10ssp" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Jadwal"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_10ssp" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="HKTalk"
-                    android:visibility="gone"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_10ssp" />
-
-
-
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_18sdp"
-                android:orientation="horizontal"
-                android:weightSum="4.7">
-
-                <LinearLayout
-                    android:id="@+id/llTrainingLeaders"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp"
-                    android:visibility="gone">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/training" />
-
-                </LinearLayout>
-
-
-                <LinearLayout
-                    android:id="@+id/ll_mekari"
-                    android:visibility="visible"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_8sdp">
-
-                    <ImageView
-                        android:id="@+id/ivMekarii"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/ic_mekari_flex" />
-
-                </LinearLayout>
-                <LinearLayout
-                    android:id="@+id/ll_resign"
-                    android:visibility="gone"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_8sdp">
-
-                    <ImageView
-                        android:id="@+id/ivResign"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/ic_resign" />
-
-                </LinearLayout>
-
-
-
-                <LinearLayout
-                    android:visibility="gone"
-                    android:id="@+id/ll_approvalService"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@drawable/btn_disable"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_8sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/ic_approval" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:visibility="visible"
-                    android:id="@+id/ll_turnoverService"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@drawable/btn_disable"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_8sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/ic_turnover" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:visibility="visible"
-                    android:id="@+id/ll_tukerJadwalService"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/btn_disable"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_8sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/night_shift_new" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:visibility="gone"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/_14sdp"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_8sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/night_shift_new" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/ll_bak_leader"
-                    android:visibility="visible"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_8sdp"
-                    android:layout_marginStart="10dp">
-
-                    <ImageView
-                        android:id="@+id/ivBakLeader"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/ic_bak_low" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="4.7">
-
-                <TextView
-                    android:visibility="gone"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Training"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_9ssp" />
-
-                <TextView
-                    android:visibility="gone"
-                    android:id="@+id/tvMekariLeader"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Benefit\nKaryawan"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_8ssp" />
-                <TextView
-                    android:visibility="gone"
-                    android:id="@+id/tvResignLeader"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Ajukan Resign"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_8ssp"
-                    />
-
-                <TextView
-                    android:visibility="gone"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Approval"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_9ssp" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_15sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Turnover"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_9ssp"
-                    />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Tukar\nJadwal"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_9ssp" />
-
-                <TextView
-                    android:visibility="gone"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="HKTalk"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_11ssp" />
-
-                <TextView
-                    android:visibility="visible"
-                    android:id="@+id/tvBakLeader"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="BAK\nMesin"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_8ssp" />
-
-            </LinearLayout>
-
-        </LinearLayout>
-<!--operator-->
-        <LinearLayout
-            android:visibility="visible"
-            android:id="@+id/llOperatorMenuService"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_20sdp"
-            android:layout_marginTop="@dimen/_18sdp"
-            android:background="@color/grayLine"
-            android:orientation="vertical"
-            app:layout_constraintTop_toBottomOf="@id/relativeLayout">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="horizontal"
-                android:weightSum="5">
-
-                <LinearLayout
-                    android:id="@+id/llIzinOperator"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/search_new" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/llLemburOperator"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/time_new" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/llTrainingOperator"
-                    android:layout_width="0dp"
-                    android:visibility="gone"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/training" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:visibility="gone"
-                    android:id="@+id/llMekariOperator"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_9sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_26sdp"
-                        android:layout_height="@dimen/_26sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_mekari_flex" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:visibility="gone"
-                    android:id="@+id/llResignOperator"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_9sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_26sdp"
-                        android:layout_height="@dimen/_26sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_resign" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:visibility="visible"
-                    android:id="@+id/llTukerJadwalOperator"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/btn_disable"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/night_shift_new" />
-
-                </LinearLayout>
-
-
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/llOperatorText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_2sdp"
-                android:gravity="center_horizontal"
-                android:orientation="horizontal"
-                android:weightSum="5">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Izin"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_11ssp" />
-
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Lembur"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_11ssp" />
-
-                <TextView
-                    android:visibility="gone"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Training"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_10ssp" />
-
-                <TextView
-                    android:visibility="gone"
-                    android:id="@+id/tvMekariOperator"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Benefit\nKaryawan"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_8ssp" />
-
-                <TextView
-                    android:visibility="gone"
-                    android:id="@+id/tvResignOperator"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Ajukan Resign"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_8ssp" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Tukar\nJadwal"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_9ssp" />
-
-
-
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="horizontal"
-                android:weightSum="5"
-                android:layout_marginTop="10dp">
-                <LinearLayout
-                    android:id="@+id/ll_bak"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:visibility="gone"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_8sdp"
-                    >
-
-                    <ImageView
-                        android:id="@+id/ivBak"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:src="@drawable/ic_bak_low" />
-
-
-                </LinearLayout>
-
-
-                <LinearLayout
-
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp"
-                    android:visibility="invisible">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/time_new" />
-
-                </LinearLayout>
-
-                <LinearLayout
-
-                    android:layout_width="0dp"
-                    android:visibility="gone"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/training" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:visibility="invisible"
-
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_8sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_26sdp"
-                        android:layout_height="@dimen/_26sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_mekari_flex" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:visibility="gone"
-                    android:id="@+id/llResignLeader"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:background="@drawable/rounded_white"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_8sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_26sdp"
-                        android:layout_height="@dimen/_26sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_resign" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:visibility="invisible"
-
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/btn_disable"
-                    android:orientation="vertical"
-                    android:paddingVertical="@dimen/_10sdp">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/night_shift_new" />
-
-                </LinearLayout>
-
-
-            </LinearLayout>
-
-            <LinearLayout
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_2sdp"
-                android:gravity="center_horizontal"
-                android:orientation="horizontal"
-                android:weightSum="5">
-
-                <TextView
-                    android:id="@+id/tvBak"
-                    android:visibility="invisible"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="BAK\nMesin"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_8ssp" />
-
-
-                <TextView
-                    android:visibility="gone"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Training"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_10ssp" />
-
-                <TextView
-                    android:visibility="invisible"
-
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Benefit\nKaryawan"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_8ssp" />
-
-                <TextView
-                    android:visibility="invisible"
-
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginEnd="@dimen/_12sdp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Ajukan Resign"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_8ssp" />
-
-                <TextView
-                    android:visibility="invisible"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppinsmedium"
-                    android:text="Tukar\nJadwal"
-                    android:textAlignment="center"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_9ssp" />
-
-
-
-
-            </LinearLayout>
-
-
-
-        </LinearLayout>
-
-
-
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/_50sdp"
+            android:fontFamily="@font/poppinsmedium"
+            android:text="Service"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_18ssp"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- ========== Progress Card ========== -->
         <RelativeLayout
             android:id="@+id/relativeLayout"
             android:layout_width="match_parent"
@@ -952,13 +51,14 @@
                 android:textColor="@color/neutral100"
                 android:textSize="@dimen/_14ssp" />
 
+            <!-- Legend -->
             <LinearLayout
                 android:id="@+id/llInfo1ServiceManagement"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/tvCurrentMonthDateService"
-                android:layout_marginTop="@dimen/_10sdp"
                 android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:orientation="horizontal">
 
                 <View
@@ -979,8 +79,8 @@
                 <View
                     android:layout_width="@dimen/_10sdp"
                     android:layout_height="@dimen/_10sdp"
-                    android:layout_marginStart="@dimen/_4sdp"
                     android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/_4sdp"
                     android:background="@drawable/bg_secondary_rounded" />
 
                 <TextView
@@ -991,9 +91,9 @@
                     android:text="Terpakai"
                     android:textColor="@color/neutral100"
                     android:textSize="@dimen/_8ssp" />
-
             </LinearLayout>
 
+            <!-- Progress Circles Row -->
             <LinearLayout
                 android:id="@+id/llInfo2ServiceManagement"
                 android:layout_width="match_parent"
@@ -1005,6 +105,7 @@
                 android:orientation="horizontal"
                 android:weightSum="4.2">
 
+                <!-- Cuti (hidden) -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -1035,7 +136,6 @@
                             android:textAlignment="center"
                             android:textColor="@color/secondary_color"
                             android:textSize="@dimen/_10ssp" />
-
                     </RelativeLayout>
 
                     <TextView
@@ -1046,9 +146,9 @@
                         android:text="Cuti"
                         android:textColor="@color/neutral100"
                         android:textSize="@dimen/_12ssp" />
-
                 </LinearLayout>
 
+                <!-- Izin -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -1078,7 +178,6 @@
                             android:textAlignment="center"
                             android:textColor="@color/secondary_color"
                             android:textSize="@dimen/_10ssp" />
-
                     </RelativeLayout>
 
                     <TextView
@@ -1089,9 +188,9 @@
                         android:text="Izin"
                         android:textColor="@color/neutral100"
                         android:textSize="@dimen/_12ssp" />
-
                 </LinearLayout>
 
+                <!-- Alfa -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -1121,7 +220,6 @@
                             android:textAlignment="center"
                             android:textColor="@color/secondary_color"
                             android:textSize="@dimen/_10ssp" />
-
                     </RelativeLayout>
 
                     <TextView
@@ -1132,9 +230,9 @@
                         android:text="Alfa"
                         android:textColor="@color/neutral100"
                         android:textSize="@dimen/_12ssp" />
-
                 </LinearLayout>
 
+                <!-- Tukar Jadwal -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -1144,20 +242,20 @@
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_55sdp"
-                        android:paddingVertical="@dimen/_6sdp"
-                        android:background="@drawable/bg_selected_blue">
+                        android:background="@drawable/bg_selected_blue"
+                        android:paddingVertical="@dimen/_6sdp">
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="0dp"
                             android:fontFamily="@font/poppinsmedium"
+                            android:gravity="center"
                             android:text="0"
                             android:textAlignment="center"
                             android:textColor="@color/secondary_color"
                             android:textSize="@dimen/_16ssp"
-                            android:gravity="center"
-                            app:layout_constraintTop_toTopOf="parent"
-                            app:layout_constraintBottom_toTopOf="@id/tvApprovalIzinService"/>
+                            app:layout_constraintBottom_toTopOf="@id/tvApprovalIzinService"
+                            app:layout_constraintTop_toTopOf="parent" />
 
                         <TextView
                             android:id="@+id/tvApprovalIzinService"
@@ -1169,9 +267,7 @@
                             android:textAlignment="center"
                             android:textColor="@color/secondary_color"
                             android:textSize="@dimen/_10ssp"
-                            app:layout_constraintBottom_toBottomOf="parent"/>
-
-
+                            app:layout_constraintBottom_toBottomOf="parent" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <TextView
@@ -1184,43 +280,41 @@
                         android:textAlignment="center"
                         android:textColor="@color/neutral100"
                         android:textSize="@dimen/_10ssp" />
-
                 </LinearLayout>
-
             </LinearLayout>
 
+            <!-- Approval Izin Tim Banner -->
             <LinearLayout
                 android:id="@+id/llApprovalIzinService"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:padding="@dimen/_8sdp"
-                android:layout_marginHorizontal="@dimen/_10sdp"
                 android:layout_below="@id/llInfo2ServiceManagement"
+                android:layout_marginHorizontal="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:background="@drawable/bg_red"
-                android:weightSum="2"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:padding="@dimen/_8sdp"
+                android:weightSum="2">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:fontFamily="@font/poppinsmedium"
                     android:text="Approval Izin Tim"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_11ssp"
-                    android:fontFamily="@font/poppinsmedium"/>
+                    android:textSize="@dimen/_11ssp" />
 
                 <TextView
                     android:id="@+id/tvCountApprovalIzinService"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:fontFamily="@font/poppinsmedium"
                     android:text="Error"
                     android:textAlignment="textEnd"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_11ssp"
-                    android:fontFamily="@font/poppinsmedium"/>
-
+                    android:textSize="@dimen/_11ssp" />
             </LinearLayout>
 
             <TextView
@@ -1235,20 +329,750 @@
                 android:textColor="@color/grayTxt"
                 android:textSize="@dimen/_8ssp"
                 android:textStyle="italic" />
-
         </RelativeLayout>
 
-        <TextView
-            android:id="@+id/textView"
+        <!-- ========== Leader Menu ========== -->
+        <LinearLayout
+            android:id="@+id/llLeaderMenuService"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="@dimen/_50sdp"
-            android:fontFamily="@font/poppinsmedium"
-            android:text="Service"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_18ssp"
-            app:layout_constraintTop_toTopOf="parent"/>
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/relativeLayout">
+
+            <!-- Row 1: Izin, Lembur, Timku, Jadwal, HKTalk -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="5">
+
+                <!-- Izin -->
+                <LinearLayout
+                    android:id="@+id/ll_izinService"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/search_new" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Izin"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_10ssp" />
+                </LinearLayout>
+
+                <!-- Lembur -->
+                <LinearLayout
+                    android:id="@+id/ll_lemburService"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/time_new" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Lembur"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_10ssp" />
+                </LinearLayout>
+
+                <!-- Timku -->
+                <LinearLayout
+                    android:id="@+id/ll_my_team"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/team_new" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Timku"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_10ssp" />
+                </LinearLayout>
+
+                <!-- Jadwal -->
+                <LinearLayout
+                    android:id="@+id/ll_schedule"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/schedule_new" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Jadwal"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_10ssp" />
+                </LinearLayout>
+
+                <!-- Complaint Internal -->
+                <LinearLayout
+                    android:id="@+id/ll_complaint_internal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/complain_internal_new" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="HKTalk"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_10ssp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Row 2: Training, Mekari, Resign, Approval, Turnover, Tukar Jadwal, BAK -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:orientation="horizontal"
+                android:weightSum="5">
+
+                <!-- Training -->
+                <LinearLayout
+                    android:id="@+id/llTrainingLeaders"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/training" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Training"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_9ssp" />
+                </LinearLayout>
+
+                <!-- Mekari / Benefit Karyawan -->
+                <LinearLayout
+                    android:id="@+id/ll_mekari"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:id="@+id/ivMekarii"
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_mekari_flex" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:id="@+id/tvMekariLeader"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Benefit\nKaryawan"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_8ssp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Resign -->
+                <LinearLayout
+                    android:id="@+id/ll_resign"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:id="@+id/ivResign"
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_resign" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:id="@+id/tvResignLeader"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Ajukan Resign"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_8ssp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Approval -->
+                <LinearLayout
+                    android:id="@+id/ll_approvalService"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_approval" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Approval"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_9ssp" />
+                </LinearLayout>
+
+                <!-- Turnover -->
+                <LinearLayout
+                    android:id="@+id/ll_turnoverService"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_turnover"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_turnover" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Turnover"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_9ssp" />
+                </LinearLayout>
+
+                <!-- Tukar Jadwal -->
+                <LinearLayout
+                    android:id="@+id/ll_tukerJadwalService"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_switch_schedule"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/night_shift_new" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Tukar\nJadwal"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_9ssp" />
+                </LinearLayout>
+
+                <!-- BAK Mesin Leader -->
+                <LinearLayout
+                    android:id="@+id/ll_bak_leader"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:id="@+id/ivBakLeader"
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_bak_low" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:id="@+id/tvBakLeader"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="BAK\nMesin"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_8ssp"
+                        android:visibility="visible" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ========== Operator Menu ========== -->
+        <LinearLayout
+            android:id="@+id/llOperatorMenuService"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:orientation="vertical"
+            android:visibility="visible"
+            app:layout_constraintTop_toBottomOf="@id/relativeLayout">
+
+            <!-- Row 1: Izin, Lembur, Training, Mekari, Resign, Tukar Jadwal -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="horizontal"
+                android:weightSum="5">
+
+                <!-- Izin -->
+                <LinearLayout
+                    android:id="@+id/llIzinOperator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/search_new" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Izin"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_11ssp" />
+                </LinearLayout>
+
+                <!-- Lembur -->
+                <LinearLayout
+                    android:id="@+id/llLemburOperator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/time_new" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Lembur"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_11ssp" />
+                </LinearLayout>
+
+                <!-- Training -->
+                <LinearLayout
+                    android:id="@+id/llTrainingOperator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/training" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Training"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_10ssp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Mekari -->
+                <LinearLayout
+                    android:id="@+id/llMekariOperator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_mekari_flex" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:id="@+id/tvMekariOperator"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Benefit\nKaryawan"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_8ssp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Resign Operator -->
+                <LinearLayout
+                    android:id="@+id/llResignOperator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_resign" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:id="@+id/tvResignOperator"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Ajukan Resign"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_8ssp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Tukar Jadwal Operator -->
+                <LinearLayout
+                    android:id="@+id/llTukerJadwalOperator"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/night_shift_new" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="Tukar\nJadwal"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_9ssp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Row 2: BAK Mesin (operator) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_horizontal"
+                android:orientation="horizontal"
+                android:weightSum="5">
+
+                <!-- BAK Mesin -->
+                <LinearLayout
+                    android:id="@+id/ll_bak"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:id="@+id/ivBak"
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_bak_low" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:id="@+id/tvBak"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsmedium"
+                        android:text="BAK\nMesin"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_8ssp"
+                        android:visibility="invisible" />
+                </LinearLayout>
+
+                <!-- Resign Leader (in operator section) -->
+                <LinearLayout
+                    android:id="@+id/llResignLeader"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_margin="10dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_resign" />
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
