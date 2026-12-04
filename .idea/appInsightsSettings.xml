@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.digimaster.carefastoperation" />
-                  <option name="mobileSdkAppId" value="1:335395481452:android:9c3a2c1e2551aa99e33549" />
-                  <option name="projectId" value="careops-bc2e7" />
-                  <option name="projectNumber" value="335395481452" />
+                  <option name="appId" value="com.hkapps.hygienekleen" />
+                  <option name="mobileSdkAppId" value="1:716390711582:android:39e083f1eccc5cd22c490f" />
+                  <option name="projectId" value="hygienekleen-e67d2" />
+                  <option name="projectNumber" value="716390711582" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

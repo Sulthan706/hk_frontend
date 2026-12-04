@@ -51,6 +51,7 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.*
+import com.hkapps.hygienekleen.features.features_vendor.service.permission.ui.activity.PermissionRangeSelector
 
 class CreatePermissionFixActivity : AppCompatActivity(){
     private lateinit var binding: ActivityCreatePermissionBinding
@@ -184,7 +185,10 @@ class CreatePermissionFixActivity : AppCompatActivity(){
         }
 
 
-        val picker = MaterialDatePicker.Builder.dateRangePicker()
+        @SuppressLint("RestrictedApi") // customDatePicker: see PermissionRangeSelector
+        val picker = MaterialDatePicker.Builder.customDatePicker(PermissionRangeSelector {
+            Toast.makeText(this, "Izin maksimal 2 hari", Toast.LENGTH_SHORT).show()
+        })
             .setCalendarConstraints(constraintsBuilder.build())
             .build()
 
@@ -199,37 +203,44 @@ class CreatePermissionFixActivity : AppCompatActivity(){
                 )
 
                 picker.show(supportFragmentManager, "rangeDatePermTag")
-                picker.addOnPositiveButtonClickListener {
-                    val calendarFirst = Calendar.getInstance()
-                    calendarFirst.timeInMillis = it.first!!
-                    val calendarSecond = Calendar.getInstance()
-                    calendarSecond.timeInMillis = it.second!!
-
-                    val sdf = SimpleDateFormat("yyyy-MM-dd")
-                    startDate = sdf.format(calendarFirst.time)
-                    endDate = sdf.format(calendarSecond.time)
-
-                    val firstDate = android.text.format.DateFormat.format("dd MMM yyyy", calendarFirst) as String
-                    val secondDate = android.text.format.DateFormat.format("dd MMM yyyy", calendarSecond) as String
-                    selectedDate = "$firstDate - $secondDate"
-                    Log.d("agri", "$selectedDate")
-
-                    binding.tvChooseDatePermission.text = if (firstDate == secondDate) {
-                        firstDate
-                    } else {
-                        selectedDate
-                    }
-
-                    if (startDate == "" && endDate == "") {
-                        binding.btnSubmitPermissionEnabled.visibility = View.GONE
-                        binding.btnSubmitPermissionDisabled.visibility = View.VISIBLE
-                    } else {
-                        binding.btnSubmitPermissionEnabled.visibility = View.VISIBLE
-                        binding.btnSubmitPermissionDisabled.visibility = View.GONE
-                    }
-
-                }
             }
+        }
+
+        // Registered once here: inside the click listener it stacked a new listener on every open.
+        picker.addOnPositiveButtonClickListener {
+            if (PermissionRangeSelector.isTooLong(it.first!!, it.second!!)) {
+                Toast.makeText(this, "Izin maksimal 2 hari", Toast.LENGTH_SHORT).show()
+                return@addOnPositiveButtonClickListener
+            }
+
+            val calendarFirst = Calendar.getInstance()
+            calendarFirst.timeInMillis = it.first!!
+            val calendarSecond = Calendar.getInstance()
+            calendarSecond.timeInMillis = it.second!!
+
+            val sdf = SimpleDateFormat("yyyy-MM-dd")
+            startDate = sdf.format(calendarFirst.time)
+            endDate = sdf.format(calendarSecond.time)
+
+            val firstDate = android.text.format.DateFormat.format("dd MMM yyyy", calendarFirst) as String
+            val secondDate = android.text.format.DateFormat.format("dd MMM yyyy", calendarSecond) as String
+            selectedDate = "$firstDate - $secondDate"
+            Log.d("agri", "$selectedDate")
+
+            binding.tvChooseDatePermission.text = if (firstDate == secondDate) {
+                firstDate
+            } else {
+                selectedDate
+            }
+
+            if (startDate == "" && endDate == "") {
+                binding.btnSubmitPermissionEnabled.visibility = View.GONE
+                binding.btnSubmitPermissionDisabled.visibility = View.VISIBLE
+            } else {
+                binding.btnSubmitPermissionEnabled.visibility = View.VISIBLE
+                binding.btnSubmitPermissionDisabled.visibility = View.GONE
+            }
+
         }
 
         //submit
